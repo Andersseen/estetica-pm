@@ -73,7 +73,7 @@ import { IconWhatsapp } from './icons';
           </div>
         </div>
 
-        <nav class="relative border-t border-line bg-[color-mix(in_srgb,var(--background)_70%,transparent)] backdrop-blur" aria-label="Tratamientos destacados">
+        <nav class="relative border-t border-line bg-[color-mix(in_srgb,var(--background)_70%,transparent)]" aria-label="Tratamientos destacados">
           <ul class="container-page flex gap-2 overflow-x-auto py-3 lg:justify-between" move="fade-up" [moveDelay]="1000">
             @for (t of treatments; track t.id) {
               <li class="shrink-0"><a voltButton variant="ghost" [routerLink]="t.route">{{ t.name }}</a></li>
