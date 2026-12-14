@@ -1,14 +1,14 @@
 /*
- * Ajustes sobre el panel de ForgeCMS, que aún no permite configurarlos. Dependen de su marcado:
- * revisarlos al actualizar `@forge-cms/admin`.
+ * Tweaks to the ForgeCMS panel, which cannot be configured for them yet. They depend on its markup:
+ * check them when upgrading `@forge-cms/admin`.
  */
 
-/* Modal de edición: el original mide 32rem. */
+/* Edit modal: the original is 32rem wide. */
 forge-collection-form [role='dialog'] > volt-card {
   max-width: 60rem;
 }
 
-/* Cada tratamiento en una línea: número, nombre, precio, variante y quitar. */
+/* One treatment per line: number, name, price, variant and remove. */
 @media (min-width: 48rem) {
   forge-collection-form [role='dialog'] [role='group'][aria-label*=' row '] {
     display: grid;

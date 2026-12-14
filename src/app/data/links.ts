@@ -14,7 +14,7 @@ export const LINKS: NavigationLink[] = [
 export const SOCIAL = {
   instagram: 'https://www.instagram.com/esteticapalomamolero',
   facebook: 'https://www.facebook.com/estetica.palomamolero',
-  whatsapp: 'https://wa.me/+34696797483',
+  whatsapp: 'https://wa.me/34696797483',
 } as const;
 
 export const CONTACT = {

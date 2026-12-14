@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Production. Preview lives in `env.preview`, with its own Worker and database.
+  "name": "estetica-pm",
+  "main": "./dist/analog/server/index.mjs",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": ["nodejs_compat"],
+  // Static files are served without running the Worker (free and unlimited).
+  "assets": { "directory": "./dist/analog/public", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [
+    { "binding": "DB", "database_name": "estetica-pm", "database_id": "9bf527f6-2d70-433c-a319-3842b3108e1f" }
+  ],
+  "env": {
+    // Bindings are not inherited: repeat them in every environment.
+    "preview": {
+      "name": "estetica-pm-pre",
+      // Each pull request gets a URL: pr-<number>-estetica-pm-pre.<subdomain>.workers.dev
+      "preview_urls": true,
+      "d1_databases": [
+        { "binding": "DB", "database_name": "estetica-pm-pre", "database_id": "e6fb1b57-ed36-475e-9d57-5f5cc870a372" }
+      ]
+    }
+  }
+}

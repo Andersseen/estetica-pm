@@ -1,64 +1,136 @@
 # Estética Paloma Molero
 
-Web de Paloma Molero, migrada de Next.js (monorepo Nx) a **Analog.js** con Angular 22.
+[![CI](https://github.com/Andersseen/estetica-pm/actions/workflows/ci.yml/badge.svg)](https://github.com/Andersseen/estetica-pm/actions/workflows/ci.yml)
 
-- **Analog.js** (rutas por fichero en `src/app/pages`, SSR/prerender con Nitro)
-- **Tailwind CSS 4**
-- **Volt UI** (`@voltui/components`): botones, navegación, drawer móvil, migas de pan, badge, cards, switch de tema, separador. Skills y servidor MCP instalados con `npx @voltui/agent claude`. La paleta propia redefine sus tokens en `src/styles.css`
-- Tipografías autoalojadas: Cormorant Garamond (títulos) e Inter (texto)
-- **Angular Movement** (`angular-movement`): animaciones de aparición escalonadas y al entrar en vista
-- **View Transitions** nativas del router de Angular para el cambio de página (CSS en `src/styles.css`)
-- **Lumen Icons** (`lumen-icons`): iconos de interfaz (los de marca viven en `src/app/ui/icons.ts`)
+Website of a beauty salon in Madrid, with a small admin panel where the owner edits the price list. The site is in Spanish; the code is in English.
+
+Built with [Analog.js](https://analogjs.org) and Angular 22, content managed with [ForgeCMS](https://forgecms.dev), and hosted on Cloudflare Workers + D1.
+
+## Stack
+
+| Area | Tools |
+| --- | --- |
+| Framework | Analog.js (file-based routing, SSR and prerendering with Nitro), Angular 22 |
+| UI | [Volt UI](https://voltui.dev), Tailwind CSS 4, [Angular Movement](https://angular-movement.andersseen.dev), [Lumen Icons](https://lumen-icons.andersseen.dev) |
+| Content | ForgeCMS on Cloudflare D1 |
+| Hosting | Cloudflare Workers with Static Assets |
+| Quality | ESLint, `ngc` and `tsc` type checks, Vitest, Playwright, GitHub Actions |
+
+## Getting started
+
+Requirements: Node 22 (see `.nvmrc`) and pnpm.
 
 ```bash
 pnpm install
-pnpm dev      # http://localhost:5173
-pnpm build    # dist/analog/public (Cloudflare Pages)
-pnpm preview  # el build real en local, con D1 (necesita .dev.vars)
+pnpm dev
 ```
 
-Las URLs se mantienen idénticas a las de Next (`/pages/about`, `/pages/services/facial`, …).
-El contenido está separado de los componentes en `src/app/data`.
+The app runs at http://localhost:5173. `pnpm dev` uses an in-memory database with sample prices, so **changes are lost on restart**.
 
-## Panel de administración (ForgeCMS)
-
-Los precios se editan en `/admin` con [ForgeCMS](https://forgecms.dev/). El resto del contenido sigue en `src/app/data`.
-
-- Todas las páginas se prerenderizan salvo `/pages/price`, que se renderiza en cada visita leyendo la base de datos.
-- Servidor: `src/server/forge` (colecciones, runtime) y `src/server/routes/api`. Panel: `src/app/admin`.
-- `pnpm dev` usa una base en memoria con los precios de ejemplo: **los cambios se pierden al reiniciar**.
-- El primer administrador se crea con `POST /api/bootstrap-admin` (en `pnpm dev` no pide token).
-- Todavía no hay subida de imágenes. Para añadirla hará falta R2.
-
-### Probar el build en local
-
-Crea `.dev.vars` (ignorado por git):
+To run the real build with a local D1, create `.dev.vars` (git-ignored):
 
 ```
 AUTH_SECRET=<openssl rand -base64 48>
-SETUP_TOKEN=<otro valor aleatorio>
+SETUP_TOKEN=<another random value>
 ```
-
-`pnpm build && pnpm preview` arranca en http://localhost:8788.
-
-### Desplegar en Cloudflare Pages
 
 ```bash
-pnpm exec wrangler d1 create estetica-pm        # copia el database_id a wrangler.toml
-pnpm exec wrangler pages project create estetica-pm --production-branch=main
-pnpm exec wrangler pages secret put AUTH_SECRET --project-name=estetica-pm
-pnpm exec wrangler pages secret put SETUP_TOKEN --project-name=estetica-pm
-pnpm build && pnpm exec wrangler pages deploy
+pnpm build && pnpm preview
 ```
 
-Después, una sola vez, crea el administrador (carga también los precios iniciales):
+It runs at http://localhost:8787.
+
+## Scripts
+
+| Command | Description |
+| --- | --- |
+| `pnpm dev` | Development server |
+| `pnpm build` | Production build into `dist/analog` |
+| `pnpm preview` | Serve the build with `wrangler dev` |
+| `pnpm lint` | ESLint |
+| `pnpm typecheck` | Type check, including Angular templates |
+| `pnpm test` / `pnpm test:ci` | Unit tests (watch / single run) |
+| `pnpm e2e` | Playwright tests against the build (run `pnpm build` first) |
+| `pnpm deploy:pre` / `pnpm deploy:pro` | Manual deploy to preview / production |
+
+## Project structure
+
+```
+src/app/pages     File-based routes (URLs kept from the previous Next.js site)
+src/app/ui        Components
+src/app/data      Static content
+src/app/admin     Admin panel
+src/server/forge  CMS collections and runtime
+src/server/routes API routes
+e2e               Playwright tests
+```
+
+## Architecture
+
+Every page is prerendered except `/pages/price`, which is rendered on each visit from D1. Static files are served without running the Worker; it only runs for the price page, `/admin`, `/api/*` and unknown URLs.
+
+Prices are edited at `/admin`. Client accounts are created in `/admin/users` with the `editor` role. Image uploads are not supported yet (that would need R2).
+
+### Plan and limits
+
+It runs on the Workers Paid plan. Server-rendering `/pages/price` measured 43–277 ms of CPU per request, well over the 10 ms of the Free plan. The paid plan includes 30 million CPU milliseconds a month (shared by every Worker in the account), roughly 100,000 price page renders at the worst measured cost.
+
+## Environments and CI/CD
+
+| Environment | Trigger | Worker | D1 database |
+| --- | --- | --- | --- |
+| Preview | every pull request (`pr-<number>-estetica-pm-pre.<subdomain>.workers.dev`) | `estetica-pm-pre` | `estetica-pm-pre` |
+| Production | every push to `main` | `estetica-pm` | `estetica-pm` |
+
+GitHub Actions runs lint, type check, unit tests, build and end-to-end tests. Only a build that passed them is deployed, followed by a smoke test. All pull requests share the preview database; production is never touched from a PR.
+
+## First-time Cloudflare setup
+
+1. Log in and create both databases, then copy each `database_id` into `wrangler.jsonc`.
+
+   ```bash
+   pnpm exec wrangler login
+   pnpm exec wrangler d1 create estetica-pm
+   pnpm exec wrangler d1 create estetica-pm-pre
+   ```
+
+2. Deploy each Worker once (PR versions require it to exist) and set its secrets, with different values per environment.
+
+   ```bash
+   pnpm build
+   pnpm deploy:pre
+   pnpm deploy:pro
+   pnpm exec wrangler secret put AUTH_SECRET --env preview
+   pnpm exec wrangler secret put SETUP_TOKEN --env preview
+   pnpm exec wrangler secret put AUTH_SECRET --env=""
+   pnpm exec wrangler secret put SETUP_TOKEN --env=""
+   ```
+
+3. Create the administrator of each environment (this also loads the initial prices):
+
+   ```bash
+   curl -X POST https://<domain>/api/bootstrap-admin \
+     -H 'content-type: application/json' -H 'x-setup-token: <SETUP_TOKEN>' \
+     -d '{"email":"<email>","password":"<long password>"}'
+   ```
+
+4. In the GitHub repository settings:
+   - Actions secrets: `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` (*Edit Cloudflare Workers* template plus *D1 Edit*).
+   - Actions variables: `CLOUDFLARE_DEPLOY` = `true`. Without it, CI tests but does not deploy.
+   - Protect `main` and require the CI checks.
+
+### Custom domain
+
+The domain's DNS has to be on Cloudflare. Add it to the `estetica-pm` Worker (*Settings → Domains & Routes*) and set the `PRODUCTION_URL` variable.
+
+### Backups
+
+Before any schema change:
 
 ```bash
-curl -X POST https://<dominio>/api/bootstrap-admin \
-  -H 'content-type: application/json' -H 'x-setup-token: <SETUP_TOKEN>' \
-  -d '{"email":"<correo>","password":"<contraseña larga>"}'
+pnpm exec wrangler d1 export estetica-pm --remote --output backup.sql
 ```
 
-Las cuentas del cliente se crean en `/admin/users` con el rol `editor`.
+## Assets and rights
 
-Antes de cada cambio de esquema, copia de seguridad: `pnpm exec wrangler d1 export estetica-pm --remote --output backup.sql`.
+This is a client project: the content, images and brand belong to Estética Paloma Molero. See [ASSET-LICENSES.md](ASSET-LICENSES.md) for image provenance.

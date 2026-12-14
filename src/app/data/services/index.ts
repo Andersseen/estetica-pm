@@ -1,9 +1,9 @@
 import type { ServiceBlock } from '../service-page.model';
 import { BODY_SECTIONS } from './body';
-import { BRONCEADO_SECTIONS } from './bronceado';
+import { TANNING_SECTIONS } from './tanning';
 import { FACIAL_SECTIONS } from './facial';
 import { LASER_SECTIONS } from './laser';
-import { MANICURA_SECTIONS } from './manicura';
+import { MANICURE_SECTIONS } from './manicure';
 import { OTHER_SECTIONS } from './other';
 
 const contents = (items: typeof BODY_SECTIONS): ServiceBlock[] =>
@@ -33,8 +33,8 @@ export const LASER_PAGE: ServiceBlock[] = [
   },
 ];
 
-export const BRONCEADO_PAGE: ServiceBlock[] = [
-  { kind: 'content', data: BRONCEADO_SECTIONS[0] },
+export const TANNING_PAGE: ServiceBlock[] = [
+  { kind: 'content', data: TANNING_SECTIONS[0] },
   {
     kind: 'gallery',
     images: ['/img/28.webp', '/img/27.webp'],
@@ -57,12 +57,12 @@ export const BRONCEADO_PAGE: ServiceBlock[] = [
       },
     ],
   },
-  { kind: 'content', data: BRONCEADO_SECTIONS[1] },
+  { kind: 'content', data: TANNING_SECTIONS[1] },
   { kind: 'cta', bg: '/img/29.webp', title: 'BRONCEADO SIN SOL' },
 ];
 
-export const MANICURA_PAGE: ServiceBlock[] = [
-  { kind: 'content', data: MANICURA_SECTIONS[0] },
+export const MANICURE_PAGE: ServiceBlock[] = [
+  { kind: 'content', data: MANICURE_SECTIONS[0] },
   {
     kind: 'gallery',
     images: ['/img/39.webp', '/img/38.webp'],

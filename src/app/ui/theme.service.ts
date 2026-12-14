@@ -5,7 +5,7 @@ import { persistVoltTheme } from '@voltui/components';
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private readonly doc = inject(DOCUMENT);
-  /** El script de index.html ya aplicó la clase `dark` antes de hidratar. */
+  /** The script in index.html already applied the `dark` class before hydration. */
   readonly dark = signal(this.doc.documentElement.classList.contains('dark'));
 
   setDark(dark: boolean) {

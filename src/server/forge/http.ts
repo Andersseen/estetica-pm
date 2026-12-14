@@ -11,7 +11,7 @@ import {
 } from 'h3';
 import { getRuntime, serverEnv } from './runtime';
 
-/** `Secure` en cualquier build desplegada; en `pnpm dev` se sirve por HTTP. */
+/** `Secure` on every deployed build; `pnpm dev` is served over HTTP. */
 export const sessionCookie = { secure: import.meta.dev !== true };
 
 export function routeParam(event: H3Event, name: string): string {
@@ -23,7 +23,7 @@ export function routeParam(event: H3Event, name: string): string {
   }
 }
 
-/** El contexto que reciben los handlers de ForgeCMS. */
+/** The context ForgeCMS handlers receive. */
 export function apiContext(event: H3Event, ...params: string[]): ApiContext {
   return {
     request: toWebRequest(event),
@@ -32,7 +32,7 @@ export function apiContext(event: H3Event, ...params: string[]): ApiContext {
   };
 }
 
-/** Solo cabeceras, para autenticar sin consumir el cuerpo de la petición. */
+/** Headers only, to authenticate without consuming the request body. */
 function headersOnlyRequest(event: H3Event): Request {
   const headers = new Headers();
   for (const [key, value] of Object.entries(getRequestHeaders(event))) {
@@ -41,7 +41,7 @@ function headersOnlyRequest(event: H3Event): Request {
   return new Request(getRequestURL(event), { method: event.method, headers });
 }
 
-/** Comprueba CSRF y que quien llama sea administrador. */
+/** Checks CSRF and that the caller is an administrator. */
 export async function requireAdmin(event: H3Event): Promise<UsersCollectionAuthAdapter> {
   const runtime = await getRuntime(event);
   const auth = runtime.adapters.auth as UsersCollectionAuthAdapter;
@@ -60,7 +60,7 @@ export async function requireAdmin(event: H3Event): Promise<UsersCollectionAuthA
   return auth;
 }
 
-/** Cuerpo JSON con tamaño limitado. */
+/** Size-limited JSON body. */
 export async function readJson(event: H3Event): Promise<Record<string, unknown>> {
   try {
     return await readBoundedJsonObject(toWebRequest(event));

@@ -5,5 +5,6 @@
     "noPropertyAccessFromIndexSignature": false,
     "types": ["node", "vite/client"]
   },
-  "include": ["src/server/**/*.ts", "src/app/pages/**/*.server.ts"]
+  "include": ["src/server/**/*.ts", "src/app/pages/**/*.server.ts"],
+  "exclude": ["src/**/*.spec.ts"]
 }

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-/** Iconos de marca (no existen en lumen-icons). Heredan el color con currentColor. */
+/** Brand icons (not in lumen-icons). They inherit the colour through currentColor. */
 @Component({
   selector: 'app-icon-instagram',
   changeDetection: ChangeDetectionStrategy.OnPush,

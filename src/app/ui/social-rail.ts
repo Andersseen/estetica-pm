@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SOCIAL } from '../data/links';
 import { IconFacebook, IconInstagram, IconWhatsapp } from './icons';
 
-/** Pestañas laterales fijas que se despliegan al pasar el ratón o con el foco. */
+/** Fixed side tabs that expand on hover or focus. */
 @Component({
   selector: 'app-social-rail',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -44,7 +44,7 @@ import { IconFacebook, IconInstagram, IconWhatsapp } from './icons';
       font-size: 0.8125rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      /* Plegada solo asoma el icono. */
+      /* Collapsed, only the icon peeks out. */
       transform: translateX(calc(-100% + 2.75rem));
       transition:
         transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),

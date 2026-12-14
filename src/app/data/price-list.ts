@@ -1,31 +1,31 @@
 import { TREATMENT_PRICES } from './treatment-prices';
 
 export interface PriceRow {
-  nombre: string;
-  precio: string;
-  /** Variante del concepto anterior: se muestra sangrada bajo él. */
-  variante: boolean;
+  name: string;
+  price: string;
+  /** Variant of the previous item: shown indented under it. */
+  variant: boolean;
 }
 
 export interface PriceSection {
-  titulo: string;
-  orden: number;
-  tratamientos: PriceRow[];
+  title: string;
+  position: number;
+  treatments: PriceRow[];
 }
 
 /**
- * La lista de precios original, ya en la forma que guarda el CMS. Es el contenido inicial de la base
- * de datos y lo que se muestra mientras esta siga vacía.
+ * The original price list, already in the shape the CMS stores. It seeds the database and is shown
+ * while the database is still empty.
  */
 export function defaultPriceSections(): PriceSection[] {
   return TREATMENT_PRICES.map((section, index) => ({
-    titulo: section.name,
-    orden: index + 1,
-    // En los datos originales las variantes van marcadas con "· · ·" delante del nombre.
-    tratamientos: section.treatments.map(({ name, price }) => ({
-      nombre: name.replace(/^[\s·]+/, '').trim(),
-      precio: price,
-      variante: name.trimStart().startsWith('·'),
+    title: section.name,
+    position: index + 1,
+    // In the source data, variants are marked with "· · ·" before the name.
+    treatments: section.treatments.map(({ name, price }) => ({
+      name: name.replace(/^[\s·]+/, '').trim(),
+      price,
+      variant: name.trimStart().startsWith('·'),
     })),
   }));
 }

@@ -5,8 +5,8 @@ import { getRuntime, serverEnv } from '../../forge/runtime';
 import { seedPrices } from '../../forge/seed';
 
 /**
- * Puesta en marcha, una sola vez: crea el primer usuario (siempre administrador) y carga los
- * precios. Fuera de desarrollo exige `SETUP_TOKEN`, para que nadie se adelante tras desplegar.
+ * One-time setup: creates the first user (always an administrator) and loads the prices.
+ * Outside development it requires `SETUP_TOKEN`, so nobody can get there first after a deploy.
  */
 export default defineEventHandler(async (event) => {
   const token = serverEnv(event).SETUP_TOKEN;

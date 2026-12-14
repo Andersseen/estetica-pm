@@ -24,15 +24,15 @@ export const routeMeta: RouteMeta = { title: 'Precios · Estética Paloma Molero
           @for (section of data().sections; track $index) {
             <volt-card class="block" moveInView="fade-up" [moveDuration]="900" [moveDelay]="delay($index)">
               <volt-card-header class="pb-2">
-                <h2 class="text-2xl font-semibold capitalize">{{ section.titulo.toLowerCase() }}</h2>
+                <h2 class="text-2xl font-semibold capitalize">{{ section.title.toLowerCase() }}</h2>
               </volt-card-header>
               <volt-card-content>
                 <ul>
-                  @for (t of section.tratamientos; track $index) {
-                    <li class="flex items-baseline gap-2 py-1.5 text-sm" [class.pl-4]="t.variante" [class.text-soft]="t.variante">
-                      <span>{{ t.nombre }}</span>
+                  @for (t of section.treatments; track $index) {
+                    <li class="flex items-baseline gap-2 py-1.5 text-sm" [class.pl-4]="t.variant" [class.text-soft]="t.variant">
+                      <span>{{ t.name }}</span>
                       <span class="min-w-4 flex-1 border-b border-dotted border-line"></span>
-                      <span class="whitespace-nowrap font-medium tabular-nums">{{ t.precio }}</span>
+                      <span class="whitespace-nowrap font-medium tabular-nums">{{ t.price }}</span>
                     </li>
                   }
                 </ul>
@@ -45,8 +45,8 @@ export const routeMeta: RouteMeta = { title: 'Precios · Estética Paloma Molero
 })
 export default class PricePage {
   /**
-   * Una tarjeta tras otra. La primera fila espera a que pase la cortina de la transición de
-   * página; si no, la animación ocurre detrás de ella y no se ve.
+   * One card after another. The first row waits for the page transition curtain to pass;
+   * otherwise the animation happens behind it and is never seen.
    */
   protected delay(index: number): number {
     return index < 3 ? 700 + index * 220 : (index % 3) * 180;

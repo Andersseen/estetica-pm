@@ -8,24 +8,24 @@ const isAdmin = ({ user }: AccessArgs) => user?.role === 'admin';
 
 export const users = defineUsersCollection();
 
-export const tarifas = defineCollection({
-  slug: 'tarifas',
+export const prices = defineCollection({
+  slug: 'prices',
   admin: {
     label: 'Precios',
     description:
       'Cada documento es una tarjeta de la página de precios. "Variante" sangra la línea bajo la anterior.',
-    useAsTitle: 'titulo',
-    defaultColumns: ['titulo', 'orden'],
+    useAsTitle: 'title',
+    defaultColumns: ['title', 'position'],
   },
   fields: {
-    titulo: defineField.text({ label: 'Título', required: true }),
-    orden: defineField.number({ label: 'Posición en la página', required: true }),
-    tratamientos: defineField.array({
+    title: defineField.text({ label: 'Título', required: true }),
+    position: defineField.number({ label: 'Posición en la página', required: true }),
+    treatments: defineField.array({
       label: 'Tratamientos',
       fields: {
-        nombre: defineField.text({ label: 'Nombre', required: true }),
-        precio: defineField.text({ label: 'Precio' }),
-        variante: defineField.boolean({ label: 'Variante' }),
+        name: defineField.text({ label: 'Nombre', required: true }),
+        price: defineField.text({ label: 'Precio' }),
+        variant: defineField.boolean({ label: 'Variante' }),
       },
     }),
   },
@@ -37,4 +37,4 @@ export const tarifas = defineCollection({
   },
 });
 
-export const collections = [users, tarifas];
+export const collections = [users, prices];

@@ -1,4 +1,4 @@
-/** Nitro sustituye `import.meta.dev` al compilar: `true` solo con `pnpm dev`. */
+/** Nitro replaces `import.meta.dev` at build time: `true` only under `pnpm dev`. */
 interface ImportMeta {
   readonly dev?: boolean;
 }

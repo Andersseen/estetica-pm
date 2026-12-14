@@ -8,7 +8,7 @@ import nitro from '@analogjs/vite-plugin-nitro';
 import { angularLinker } from '@forge-cms/admin/vite';
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
+export default defineConfig(() => ({
   build: {
     target: ['es2022'],
   },
@@ -16,15 +16,15 @@ export default defineConfig(({ mode }) => ({
     mainFields: ['module'],
   },
   plugins: [
-    // ForgeCMS publica código Ivy parcial: hay que enlazarlo al compilar.
+    // ForgeCMS ships partial Ivy code, which has to be linked at build time.
     angularLinker(),
     analog(),
     angular({ liveReload: false }),
     nitro({
       ssr: true,
-      // Todo estático salvo `/pages/price`, que lee los precios en cada visita.
+      // Everything is static except `/pages/price`, which reads the prices on each visit.
       prerender: {
-        // `about.html` y no `about/index.html`: Pages lo sirve sin redirigir a una URL con barra.
+        // `about.html` rather than `about/index.html`: served without a redirect to a trailing slash.
         autoSubfolderIndex: false,
         routes: [
           '/',
@@ -39,9 +39,11 @@ export default defineConfig(({ mode }) => ({
           '/pages/services/other',
         ],
       },
-      // Las opciones de Nitro van al mismo nivel que las de Analog.
-      preset: 'cloudflare-pages',
-      // El panel vive solo en el navegador.
+      // Nitro options sit at the same level as the Analog ones.
+      preset: 'cloudflare-module',
+      // Cloudflare configuration lives in `wrangler.jsonc`; Nitro does not generate its own.
+      cloudflare: { deployConfig: false, nodeCompat: true },
+      // The admin panel is client-only.
       routeRules: { '/admin/**': { ssr: false }, '/admin': { ssr: false } },
     }),
     tailwindcss(),
@@ -50,7 +52,7 @@ export default defineConfig(({ mode }) => ({
     globals: true,
     environment: 'jsdom',
     setupFiles: ['src/test-setup.ts'],
-    include: ['**/*.spec.ts'],
+    include: ['src/**/*.spec.ts'],
     reporters: ['default'],
   },
 }));

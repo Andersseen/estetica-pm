@@ -48,7 +48,7 @@ import { IconWhatsapp } from './icons';
           </div>
 
           <div class="relative mx-auto w-full max-w-lg">
-            <!-- Mosaico: dos columnas con los cortes a distinta altura. -->
+            <!-- Mosaic: two columns split at different heights. -->
             <div class="grid aspect-[16/15] grid-cols-2 grid-rows-10 gap-3">
               @for (photo of mosaic; track photo.src) {
                 <div [class]="'min-h-0 ' + photo.cell" move="zoom-in" [moveDuration]="900" [moveDelay]="200 + $index * 140">

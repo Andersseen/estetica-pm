@@ -4,8 +4,8 @@ void main() { gl_Position = vec4(position, 0.0, 1.0); }
 `;
 
 /**
- * Seda de luz: ruido deformado sobre sí mismo (domain warping). El puntero no pinta nada:
- * solo arrastra y retuerce las coordenadas del ruido y acelera el flujo.
+ * Silk of light: noise warped over itself (domain warping). The pointer paints nothing:
+ * it only drags and twists the noise coordinates and speeds up the flow.
  */
 export const FRAGMENT = `
 precision highp float;
@@ -52,14 +52,14 @@ void main() {
   vec2 uv = gl_FragCoord.xy / resolution;
   vec2 p = gl_FragCoord.xy / resolution.y;
 
-  // Remolino amplio alrededor del puntero, proporcional a lo que se está moviendo.
+  // Wide swirl around the pointer, proportional to how much it is moving.
   vec2 d = p - pointer;
   float reach = exp(-dot(d, d) * 1.6);
   float angle = energy * reach * 0.16;
   d = mat2(cos(angle), sin(angle), -sin(angle), cos(angle)) * d;
   p = pointer + d - velocity * reach;
 
-  // Estirado en diagonal para que las masas parezcan pliegues de tela.
+  // Stretched diagonally so the masses look like folds of fabric.
   p = mat2(0.87, -0.5, 0.5, 0.87) * p;
   p *= vec2(1.35, 2.5);
 
@@ -78,11 +78,11 @@ void main() {
   color = mix(color, deep, smoothstep(0.22, 0.62, f));
   color = mix(color, mid, smoothstep(0.38, 0.7, r.x) * smoothstep(0.25, 0.6, f));
   color = mix(color, shine, smoothstep(0.48, 0.78, r.y) * smoothstep(0.4, 0.7, f) * 0.7);
-  // Brillo fino en la cresta de los pliegues.
+  // Thin highlight on the crest of the folds.
   float fold = pow(1.0 - min(1.0, abs(f - 0.46) * 3.2), 5.0);
   color = mix(color, shine, fold * smoothstep(0.25, 0.7, q.y) * 0.42);
 
-  // Calma la zona del texto (izquierda en escritorio) y funde el borde inferior.
+  // Calms the text area (left side on desktop) and fades out the bottom edge.
   float wide = step(1.0, resolution.x / resolution.y);
   color = mix(color, base, (1.0 - smoothstep(0.1, 0.65, uv.x)) * 0.5 * wide + 0.25 * (1.0 - wide));
   color = mix(color, base, 1.0 - smoothstep(0.0, 0.22, uv.y));

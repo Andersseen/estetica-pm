@@ -16,7 +16,7 @@ import { TREATMENTS_SERVICES } from '../data/treatments';
 import { ContentSection } from './content-section';
 import { IconWhatsapp } from './icons';
 
-/** Página de servicio: cabecera (primer bloque) y lista de bloques. */
+/** Service page: header (first block) followed by the list of blocks. */
 @Component({
   selector: 'app-service-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -91,7 +91,7 @@ import { IconWhatsapp } from './icons';
 })
 export class ServicePage {
   readonly blocks = input.required<ServiceBlock[]>();
-  /** Identificador de la ruta, p. ej. "facial". */
+  /** Route identifier, e.g. "facial". */
   readonly slug = input.required<string>();
   protected readonly whatsapp = SOCIAL.whatsapp;
 

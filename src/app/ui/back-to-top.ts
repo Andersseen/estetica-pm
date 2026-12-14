@@ -10,7 +10,7 @@ import { VoltNativeButton } from '@voltui/components';
 import { LmnArrowUpIcon } from 'lumen-icons/arrow-up';
 import { showBackToTop } from './back-to-top.logic';
 
-/** Botón flotante para volver arriba. */
+/** Floating back-to-top button. */
 @Component({
   selector: 'app-back-to-top',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -51,7 +51,7 @@ export class BackToTop {
     });
   }
 
-  /** La suavidad la pone `scroll-behavior` en CSS, que ya respeta "reducir movimiento". */
+  /** Smoothness comes from CSS `scroll-behavior`, which already honours "reduce motion". */
   protected toTop(): void {
     window.scrollTo({ top: 0 });
   }

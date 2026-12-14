@@ -1,0 +1,13 @@
+# Applies to static files only; Worker responses do not go through here.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+
+# Hashed file names: their content never changes.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Only the custom domain should be indexed, not the workers.dev addresses.
+https://:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
