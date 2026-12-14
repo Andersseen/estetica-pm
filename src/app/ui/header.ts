@@ -50,9 +50,13 @@ const TREATMENTS_ROUTE = '/pages/treatment';
     Logo,
     ThemeToggle,
   ],
-  host: { class: 'sticky top-0 z-50 block' },
+  // The background and blur sit on the host: its `view-transition-name` would stop a child from blurring the page.
+  host: {
+    class:
+      'sticky top-0 z-50 block border-b border-line bg-[color-mix(in_srgb,var(--background)_85%,transparent)] backdrop-blur-md',
+  },
   template: `
-    <header class="border-b border-line bg-[color-mix(in_srgb,var(--background)_85%,transparent)] backdrop-blur-md">
+    <header>
       <div class="container-page flex h-16 items-center justify-between gap-4">
         <a routerLink="/" aria-label="Inicio" class="flex items-center gap-3">
           <app-logo />
