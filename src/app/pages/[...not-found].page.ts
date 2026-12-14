@@ -6,7 +6,6 @@ import { VoltNativeButton } from '@voltui/components';
 
 export const routeMeta: RouteMeta = {
   title: 'Página no encontrada · Estética Paloma Molero',
-  meta: [{ name: 'robots', content: 'noindex' }],
 };
 
 @Component({

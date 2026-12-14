@@ -2,8 +2,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouteMeta } from '@analogjs/router';
 import { MoveAnimateDirective } from 'angular-movement';
 import { TreatmentGrid } from '../../ui/treatment-grid';
+import { PAGE_SEO } from '../../data/seo';
 
-export const routeMeta: RouteMeta = { title: 'Tratamientos y servicios · Estética Paloma Molero' };
+export const routeMeta: RouteMeta = { title: PAGE_SEO['/pages/treatment'].title };
 
 @Component({
   selector: 'app-treatment-page',

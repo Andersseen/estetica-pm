@@ -6,8 +6,9 @@ import { MoveAnimateDirective, MoveInViewDirective } from 'angular-movement';
 import { VoltCard, VoltCardContent, VoltNativeButton, VoltSeparator } from '@voltui/components';
 import { CONTACT, SOCIAL } from '../../data/links';
 import { IconWhatsapp } from '../../ui/icons';
+import { PAGE_SEO } from '../../data/seo';
 
-export const routeMeta: RouteMeta = { title: 'Contacto · Estética Paloma Molero' };
+export const routeMeta: RouteMeta = { title: PAGE_SEO['/pages/contact'].title };
 
 const MAP_URL =
   'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d12151.289730856768!2d-3.6983502!3d40.4127843!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd42262a064c5be7%3A0x978f2f4cff66454!2sPaloma%20Molero!5e0!3m2!1ses!2ses!4v1699703890789!5m2!1ses!2ses';

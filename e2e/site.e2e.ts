@@ -17,6 +17,8 @@ const PAGES = [
   '/pages/services/other',
 ];
 
+const SHARE_IMAGE = '/og-image.jpg';
+
 function collectErrors(page: Page): string[] {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -92,4 +94,35 @@ test('nothing is requested from Google until the visitor loads the map', async (
 
   await expect(page.getByTitle('Mapa del centro')).toBeVisible();
   await expect.poll(() => google.length).toBeGreaterThan(0);
+});
+
+test('a shared treatment page carries its own metadata without running scripts', async ({ request }) => {
+  const html = await (await request.get('/pages/services/facial')).text();
+
+  expect(html).toContain('<title>Tratamientos faciales en Madrid | Paloma Molero</title>');
+  expect(html).toContain('<link rel="canonical" href="https://www.palomamolero.com/pages/services/facial">');
+  expect(html).toContain('property="og:image" content="https://www.palomamolero.com/og-image.jpg"');
+  expect(html).toContain('"@type":"BeautySalon"');
+});
+
+test('metadata follows navigation inside the app', async ({ page, isMobile }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  if (isMobile) await page.getByRole('button', { name: /menú/i }).click();
+  await page.getByRole('link', { name: 'Precios', exact: true }).first().click();
+
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://www.palomamolero.com/pages/price');
+  await expect(page.locator('meta[property="og:url"]')).toHaveCount(1);
+  await expect(page.locator('script#structured-data')).toHaveCount(1);
+});
+
+test('search engines get a sitemap, and nothing to index on unknown addresses', async ({ request }) => {
+  const sitemap = await request.get('/sitemap.xml');
+  expect(sitemap.headers()['content-type']).toContain('xml');
+  expect(await sitemap.text()).toContain('<loc>https://www.palomamolero.com/pages/price</loc>');
+  expect(await (await request.get('/robots.txt')).text()).toContain('sitemap.xml');
+  expect((await request.get(SHARE_IMAGE)).ok()).toBe(true);
+
+  const missing = await (await request.get('/esto-no-existe')).text();
+  expect(missing).toContain('content="noindex"');
+  expect(missing).not.toContain('rel="canonical"');
 });

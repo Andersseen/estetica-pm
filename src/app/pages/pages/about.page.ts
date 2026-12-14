@@ -3,8 +3,9 @@ import { RouteMeta } from '@analogjs/router';
 import { RouterLink } from '@angular/router';
 import { MoveAnimateDirective, MoveInViewDirective } from 'angular-movement';
 import { VoltNativeButton } from '@voltui/components';
+import { PAGE_SEO } from '../../data/seo';
 
-export const routeMeta: RouteMeta = { title: 'Nuestro centro · Estética Paloma Molero' };
+export const routeMeta: RouteMeta = { title: PAGE_SEO['/pages/about'].title };
 
 @Component({
   selector: 'app-about-page',

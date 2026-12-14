@@ -4,8 +4,9 @@ import { injectLoad, RouteMeta } from '@analogjs/router';
 import { MoveAnimateDirective, MoveInViewDirective } from 'angular-movement';
 import { VoltCard, VoltCardContent, VoltCardHeader } from '@voltui/components';
 import type { load } from './price.server';
+import { PAGE_SEO } from '../../data/seo';
 
-export const routeMeta: RouteMeta = { title: 'Precios · Estética Paloma Molero' };
+export const routeMeta: RouteMeta = { title: PAGE_SEO['/pages/price'].title };
 
 @Component({
   selector: 'app-price-page',
