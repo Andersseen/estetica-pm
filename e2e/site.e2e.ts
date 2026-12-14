@@ -4,6 +4,9 @@ const PAGES = [
   '/',
   '/pages/about',
   '/pages/contact',
+  '/pages/cookies',
+  '/pages/legal-notice',
+  '/pages/privacy',
   '/pages/treatment',
   '/pages/price',
   '/pages/services/body',
@@ -59,4 +62,34 @@ test('navigating inside the app reaches the price list', async ({ page, isMobile
   await expect(page).toHaveURL('/pages/price');
   await expect(page.getByRole('heading', { level: 1, name: 'Precios' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'tratamientos faciales' })).toBeVisible();
+});
+
+test('the footer links to the legal pages', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const legal = page.getByRole('navigation', { name: 'Información legal' });
+
+  for (const [link, heading] of [
+    ['Aviso legal', 'Aviso legal'],
+    ['Privacidad', 'Política de privacidad'],
+    ['Cookies', 'Política de cookies'],
+  ] as const) {
+    await legal.getByRole('link', { name: link }).click();
+    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
+  }
+});
+
+test('nothing is requested from Google until the visitor loads the map', async ({ page }) => {
+  const google: string[] = [];
+  page.on('request', (request) => {
+    if (/(^|\.)(google|googleapis|gstatic)\.com$/.test(new URL(request.url()).hostname)) google.push(request.url());
+  });
+  await page.goto('/pages/contact', { waitUntil: 'networkidle' });
+
+  await expect(page.locator('iframe')).toHaveCount(0);
+  expect(google).toEqual([]);
+
+  await page.getByRole('button', { name: 'Cargar mapa' }).click();
+
+  await expect(page.getByTitle('Mapa del centro')).toBeVisible();
+  await expect.poll(() => google.length).toBeGreaterThan(0);
 });

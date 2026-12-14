@@ -131,6 +131,13 @@ Before any schema change:
 pnpm exec wrangler d1 export estetica-pm --remote --output backup.sql
 ```
 
+## Legal pages
+
+`/pages/legal-notice`, `/pages/privacy` and `/pages/cookies`, linked from the footer. **They are a draft and need legal review before the site goes live.**
+
+- Missing owner data is defined in `src/app/data/legal.ts` and shown highlighted on the pages.
+- The contact map loads only on request, so the site needs no cookie banner. Adding analytics, ads or another embed changes that: update the cookie policy and ask for consent.
+
 ## Assets and rights
 
 This is a client project: the content, images and brand belong to Estética Paloma Molero. See [ASSET-LICENSES.md](ASSET-LICENSES.md) for image provenance.

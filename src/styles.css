@@ -95,6 +95,37 @@
   .lead {
     @apply text-base leading-relaxed text-soft sm:text-lg;
   }
+  /* Running text of the legal pages. */
+  .legal-prose {
+    @apply space-y-4 leading-relaxed text-soft;
+
+    h2 {
+      @apply pt-6 text-2xl font-medium text-ink;
+    }
+    ul {
+      @apply list-disc space-y-2 pl-5;
+    }
+    strong {
+      @apply font-semibold text-ink;
+    }
+    a {
+      @apply break-words text-accent-ink underline underline-offset-2;
+    }
+    /* Owner data still to be filled in. */
+    mark {
+      @apply rounded bg-amber-200 px-1 text-neutral-900;
+    }
+    table {
+      @apply w-full min-w-[34rem] border-collapse text-left text-sm;
+    }
+    th,
+    td {
+      @apply border-b border-line py-3 pr-4 align-top;
+    }
+    th {
+      @apply text-ink;
+    }
+  }
 }
 
 /*
