@@ -31,9 +31,6 @@
   --secondary-foreground: #222020;
   --ring: #8a6a4c;
   --accent-ink: #85623f;
-  --fog-base: #cfcac4;
-  --fog-light: #efece8;
-  --fog-dark: #8d8883;
 }
 :root.dark,
 :root.dark[data-color] {
@@ -51,9 +48,6 @@
   --secondary-foreground: #f2eee8;
   --ring: #cfae8b;
   --accent-ink: #d3b28f;
-  --fog-base: #3a3735;
-  --fog-light: #77726d;
-  --fog-dark: #141312;
 }
 
 @layer base {
@@ -99,46 +93,6 @@
   }
 }
 
-/* Niebla del hero: la idea del efecto original, en CSS y sin three.js. */
-.fog {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background: var(--fog-base);
-}
-.fog span {
-  position: absolute;
-  width: 70vmax;
-  height: 70vmax;
-  border-radius: 50%;
-  filter: blur(70px);
-  opacity: 0.85;
-  animation: drift 22s ease-in-out infinite alternate;
-}
-.fog span:nth-child(1) {
-  background: radial-gradient(circle, var(--fog-light) 0%, transparent 62%);
-  top: -30vmax;
-  left: -15vmax;
-}
-.fog span:nth-child(2) {
-  background: radial-gradient(circle, var(--fog-dark) 0%, transparent 62%);
-  bottom: -35vmax;
-  right: -20vmax;
-  animation-duration: 28s;
-  animation-delay: -9s;
-}
-.fog span:nth-child(3) {
-  background: radial-gradient(circle, var(--fog-light) 0%, transparent 60%);
-  bottom: -30vmax;
-  left: 25vw;
-  animation-duration: 34s;
-  animation-delay: -17s;
-}
-@keyframes drift {
-  to {
-    transform: translate3d(14vw, 9vh, 0) scale(1.18);
-  }
-}
 /*
  * Transición entre páginas (View Transitions nativas, activadas en app.config.ts):
  * una cortina champán cruza de izquierda a derecha. La página anterior se recorta primero y la
@@ -193,8 +147,5 @@ app-social-rail ul {
   }
   html {
     scroll-behavior: auto;
-  }
-  .fog span {
-    animation: none;
   }
 }
