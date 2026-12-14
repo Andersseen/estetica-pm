@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MoveInViewDirective } from 'angular-movement';
 import { VoltNativeButton } from '@voltui/components';
+import { LEGAL_LINKS } from '../data/legal';
 import { CONTACT, NavigationLink, SOCIAL } from '../data/links';
 import { IconFacebook, IconInstagram, IconWhatsapp } from './icons';
 
@@ -59,7 +60,16 @@ import { IconFacebook, IconInstagram, IconWhatsapp } from './icons';
           </div>
         </div>
       </div>
-      <p class="container-page border-t border-line py-6 pl-24 pr-24 text-xs text-soft xl:pl-14">Estética Paloma Molero © {{ year }}</p>
+      <div class="container-page flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-line py-6 pl-24 pr-24 text-xs text-soft xl:pl-14">
+        <p>Estética Paloma Molero © {{ year }}</p>
+        <nav aria-label="Información legal">
+          <ul class="flex flex-wrap gap-x-4 gap-y-1">
+            @for (l of legalLinks; track l.route) {
+              <li><a [routerLink]="l.route" class="hover:text-ink">{{ l.label }}</a></li>
+            }
+          </ul>
+        </nav>
+      </div>
       </div>
     </footer>
   `,
@@ -68,6 +78,7 @@ export class Footer {
   readonly navLinks = input.required<NavigationLink[]>();
   protected readonly social = SOCIAL;
   protected readonly contact = CONTACT;
+  protected readonly legalLinks = LEGAL_LINKS;
   protected readonly year = new Date().getFullYear();
 
   /** A link covered by the curtain would be invisible to keyboard users: scroll to the end. */
