@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>Estética Paloma Molero</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Bienvenido a nuestro centro" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script>
+      // Aplica el tema guardado antes del primer pintado (por defecto: oscuro).
+      (function () {
+        var dark = true;
+        try {
+          var s = JSON.parse(localStorage.getItem('volt-theme') || '{}') || {};
+          if (typeof s.dark === 'boolean') dark = s.dark;
+        } catch (e) {}
+        var r = document.documentElement;
+        r.classList.toggle('dark', dark);
+        r.style.colorScheme = dark ? 'dark' : 'light';
+      })();
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
