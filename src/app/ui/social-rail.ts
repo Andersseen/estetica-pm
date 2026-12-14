@@ -35,19 +35,27 @@ import { IconFacebook, IconInstagram, IconWhatsapp } from './icons';
       width: 9.5rem;
       height: 2.75rem;
       padding-right: 0.625rem;
+      border: 1px solid var(--border);
+      border-left: 0;
       border-radius: 0 9999px 9999px 0;
-      background: #6b6661;
-      color: #fff;
+      background: var(--surface);
+      color: var(--accent-ink);
+      box-shadow: 0 8px 20px rgb(0 0 0 / 0.12);
       font-size: 0.8125rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       /* Plegada solo asoma el icono. */
       transform: translateX(calc(-100% + 2.75rem));
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      transition:
+        transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.3s,
+        color 0.3s;
     }
     .tab:hover,
     .tab:focus-visible {
       transform: translateX(0);
+      background: var(--primary);
+      color: var(--primary-foreground);
     }
     app-icon-instagram,
     app-icon-facebook,

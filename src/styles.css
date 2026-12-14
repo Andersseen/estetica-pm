@@ -106,6 +106,13 @@
   border-radius: 0 0 2.5rem 2.5rem;
   box-shadow: 0 24px 50px rgb(0 0 0 / 0.3);
 }
+.footer-reveal {
+  /* El footer empieza por debajo de la cortina: así las esquinas redondeadas lo dejan ver. */
+  margin-top: -2.5rem;
+  padding-top: 2.5rem;
+  /* El desplazamiento de la animación no debe alargar la página. */
+  overflow: clip;
+}
 @media (min-height: 700px) {
   .footer-reveal {
     position: sticky;
@@ -124,8 +131,8 @@
 }
 @keyframes footer-rise {
   from {
-    opacity: 0.2;
-    translate: 0 5rem;
+    opacity: 0.5;
+    translate: 0 2.5rem;
   }
 }
 
