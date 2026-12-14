@@ -1,33 +1,84 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MoveAnimateDirective, MoveInViewDirective } from 'angular-movement';
-import { VoltNativeButton } from '@voltui/components';
+import { VoltBadge, VoltCard, VoltCardContent, VoltNativeButton } from '@voltui/components';
 import { LmnArrowRightIcon } from 'lumen-icons/arrow-right';
+import { LmnClockIcon } from 'lumen-icons/clock';
+import { LmnMapPinIcon } from 'lumen-icons/map-pin';
 import { LANDING_ROWS } from '../data/landing';
 import { SOCIAL } from '../data/links';
+import { TREATMENTS_SERVICES } from '../data/treatments';
 import { IconWhatsapp } from './icons';
 
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, MoveAnimateDirective, MoveInViewDirective, VoltNativeButton, LmnArrowRightIcon, IconWhatsapp],
+  imports: [RouterLink, MoveAnimateDirective, MoveInViewDirective, VoltNativeButton, VoltBadge, VoltCard, VoltCardContent, LmnArrowRightIcon, LmnClockIcon, LmnMapPinIcon, IconWhatsapp],
   template: `
-      <section class="relative flex min-h-[calc(100svh-4rem)] items-center">
-        <div class="fog" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="container-page relative grid items-center gap-10 py-14 lg:grid-cols-[1.15fr_0.85fr]">
+      <section class="relative overflow-hidden">
+        <div class="fog opacity-70" aria-hidden="true"><span></span><span></span><span></span></div>
+
+        <div class="container-page relative grid items-center gap-12 py-12 lg:min-h-[calc(100svh-9.5rem)] lg:grid-cols-[1.05fr_0.95fr] lg:py-10">
           <div class="text-center lg:text-left">
-            <p class="eyebrow !text-ink" move="fade-up" [moveDelay]="100">Barrio de las Letras · Madrid · desde 1988</p>
-            <h1 class="mt-5 font-display text-6xl font-medium leading-[0.95] sm:text-8xl xl:text-9xl" move="fade-up" [moveDelay]="250">Paloma Molero</h1>
-            <p class="mt-4 font-display text-2xl italic sm:text-3xl" move="fade-up" [moveDelay]="400">Centro de estética avanzada</p>
-            <div class="mt-9 flex flex-wrap justify-center gap-3 lg:justify-start" move="fade-up" [moveDelay]="550">
+            <div move="fade-up" [moveDelay]="100">
+              <volt-badge variant="outline" class="gap-2 rounded-full px-4 py-1.5">
+                <lmn-map-pin [size]="14" /> Barrio de las Letras · Madrid
+              </volt-badge>
+            </div>
+            <h1 class="mt-6 font-display text-5xl font-medium leading-[0.98] sm:text-7xl lg:text-6xl xl:text-[4.75rem]">
+              <span class="block" move="fade-up" [moveDelay]="220">Tu piel,</span>
+              <span class="block italic text-accent-ink" move="fade-up" [moveDelay]="340">en buenas manos</span>
+            </h1>
+            <p class="lead mx-auto mt-6 max-w-lg !text-ink/80 lg:mx-0" move="fade-up" [moveDelay]="460">
+              En Paloma Molero, centro de estética avanzada, cuidamos de tu cuerpo y tu belleza desde 1988.
+            </p>
+            <div class="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start" move="fade-up" [moveDelay]="580">
               <a voltButton size="lg" [href]="whatsapp" target="_blank" rel="noreferrer"><app-icon-whatsapp /> Reservar cita</a>
-              <a voltButton size="lg" variant="outline" routerLink="/pages/treatment">Ver tratamientos</a>
+              <a voltButton size="lg" variant="outline" routerLink="/pages/treatment">Ver tratamientos <lmn-arrow-right [size]="16" /></a>
+            </div>
+            <dl class="mx-auto mt-10 grid max-w-md grid-cols-3 divide-x divide-line lg:mx-0" move="fade-up" [moveDelay]="700">
+              @for (s of stats; track s.label) {
+                <div class="flex flex-col-reverse px-3 first:pl-0">
+                  <dt class="mt-1 text-xs text-ink/70">{{ s.label }}</dt>
+                  <dd class="font-display text-3xl font-semibold sm:text-4xl">{{ s.value }}</dd>
+                </div>
+              }
+            </dl>
+          </div>
+
+          <div class="relative mx-auto grid w-full max-w-lg grid-cols-[1.35fr_1fr] items-center gap-3 sm:gap-4">
+            <div move="blur-in" [moveDuration]="1200" [moveDelay]="200">
+              <img src="/img/hero-facial.webp" width="900" height="1500" alt="Masaje facial en el centro" fetchpriority="high" class="aspect-[3/5] w-full rounded-t-full rounded-b-3xl object-cover shadow-2xl" />
+            </div>
+            <div class="space-y-3 sm:space-y-4">
+              <div move="fade-left" [moveDuration]="1000" [moveDelay]="450">
+                <img src="/img/44.webp" alt="Tratamiento facial" class="aspect-[4/5] w-full rounded-3xl object-cover shadow-xl" />
+              </div>
+              <div move="fade-left" [moveDuration]="1000" [moveDelay]="650">
+                <img src="/img/body-care-still-life.webp" alt="Útiles de maderoterapia" class="aspect-square w-full rounded-3xl object-cover shadow-xl" />
+              </div>
+            </div>
+            <div class="absolute -bottom-4 left-0 sm:-left-6" move="fade-up" [moveDelay]="900">
+              <volt-card class="block shadow-2xl">
+                <volt-card-content class="flex items-center gap-3 p-4">
+                  <lmn-clock [size]="24" />
+                  <div class="text-left text-sm">
+                    <p class="font-semibold">Lun – Vie · 10 a 20 h</p>
+                    <p class="text-soft">Sábados · 10 a 14 h</p>
+                  </div>
+                </volt-card-content>
+              </volt-card>
             </div>
           </div>
-          <div class="mx-auto w-full max-w-xs sm:max-w-sm" move="blur-in" [moveDuration]="1200" [moveDelay]="300">
-            <img src="/img/49.webp" alt="Tratamiento facial en el centro" fetchpriority="high" class="aspect-[3/4] w-full rounded-t-full rounded-b-2xl object-cover shadow-2xl" />
-          </div>
         </div>
+
+        <nav class="relative border-t border-line bg-[color-mix(in_srgb,var(--background)_70%,transparent)] backdrop-blur" aria-label="Tratamientos destacados">
+          <ul class="container-page flex gap-2 overflow-x-auto py-3 lg:justify-between" move="fade-up" [moveDelay]="1000">
+            @for (t of treatments; track t.id) {
+              <li class="shrink-0"><a voltButton variant="ghost" [routerLink]="t.route">{{ t.name }}</a></li>
+            }
+          </ul>
+        </nav>
       </section>
 
       <section class="container-page py-20 text-center" moveInView="fade-up">
@@ -90,5 +141,11 @@ import { IconWhatsapp } from './icons';
 })
 export class Home {
   protected readonly rows = LANDING_ROWS;
+  protected readonly treatments = TREATMENTS_SERVICES;
+  protected readonly stats = [
+    { value: `${new Date().getFullYear() - 1988}`, label: 'años de experiencia' },
+    { value: `${TREATMENTS_SERVICES.length}`, label: 'áreas de tratamiento' },
+    { value: '2', label: 'firmas de cosmética' },
+  ];
   protected readonly whatsapp = SOCIAL.whatsapp;
 }

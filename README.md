@@ -4,7 +4,7 @@ Web de Paloma Molero, migrada de Next.js (monorepo Nx) a **Analog.js** con Angul
 
 - **Analog.js** (rutas por fichero en `src/app/pages`, SSR/prerender con Nitro)
 - **Tailwind CSS 4**
-- **Volt UI** (`@voltui/components`): botones, switch de tema, cards, separador. La paleta propia redefine sus tokens en `src/styles.css`
+- **Volt UI** (`@voltui/components`): botones, navegación, drawer móvil, migas de pan, badge, cards, switch de tema, separador. Skills y servidor MCP instalados con `npx @voltui/agent claude`. La paleta propia redefine sus tokens en `src/styles.css`
 - Tipografías autoalojadas: Cormorant Garamond (títulos) e Inter (texto)
 - **Angular Movement** (`angular-movement`): animaciones de aparición escalonadas y al entrar en vista
 - **View Transitions** nativas del router de Angular para el cambio de página (CSS en `src/styles.css`)

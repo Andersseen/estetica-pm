@@ -1,8 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MoveAnimateDirective, MoveInViewDirective } from 'angular-movement';
-import { VoltNativeButton } from '@voltui/components';
-import { LmnArrowLeftIcon } from 'lumen-icons/arrow-left';
+import {
+  VoltBreadcrumbItem,
+  VoltBreadcrumbList,
+  VoltBreadcrumbPage,
+  VoltBreadcrumbSeparator,
+  VoltBreadcrumbs,
+  VoltNativeBreadcrumbLink,
+  VoltNativeButton,
+} from '@voltui/components';
 import { ServiceBlock } from '../data/service-page.model';
 import { SOCIAL } from '../data/links';
 import { TREATMENTS_SERVICES } from '../data/treatments';
@@ -13,15 +20,21 @@ import { IconWhatsapp } from './icons';
 @Component({
   selector: 'app-service-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, ContentSection, MoveAnimateDirective, MoveInViewDirective, VoltNativeButton, LmnArrowLeftIcon, IconWhatsapp],
+  imports: [RouterLink, ContentSection, MoveAnimateDirective, MoveInViewDirective, VoltNativeButton, VoltBreadcrumbs, VoltBreadcrumbList, VoltBreadcrumbItem, VoltNativeBreadcrumbLink, VoltBreadcrumbPage, VoltBreadcrumbSeparator, IconWhatsapp],
   template: `
       @if (hero(); as h) {
         <header class="border-b border-line bg-panel">
           <div class="container-page grid items-center gap-8 py-10 lg:grid-cols-2 lg:gap-16 lg:py-16">
             <div>
-              <a routerLink="/pages/treatment" move="fade-right" [moveDelay]="150" class="inline-flex items-center gap-2 text-sm text-soft hover:text-ink">
-                <lmn-arrow-left [size]="16" /> Todos los tratamientos
-              </a>
+              <volt-breadcrumbs move="fade-right" [moveDelay]="150">
+                <volt-breadcrumb-list>
+                  <volt-breadcrumb-item><a voltBreadcrumbLink routerLink="/">Inicio</a></volt-breadcrumb-item>
+                  <volt-breadcrumb-separator />
+                  <volt-breadcrumb-item><a voltBreadcrumbLink routerLink="/pages/treatment">Tratamientos</a></volt-breadcrumb-item>
+                  <volt-breadcrumb-separator />
+                  <volt-breadcrumb-item><volt-breadcrumb-page>{{ service()?.name }}</volt-breadcrumb-page></volt-breadcrumb-item>
+                </volt-breadcrumb-list>
+              </volt-breadcrumbs>
               <h1 class="title-xl mt-5" move="fade-up" [moveDelay]="250">{{ service()?.name }}</h1>
               @for (p of h.description; track $index) {
                 <p class="lead mt-4" move="fade-up" [moveDelay]="350">{{ p }}</p>
