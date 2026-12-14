@@ -8,16 +8,16 @@ import { LmnMapPinIcon } from 'lumen-icons/map-pin';
 import { LANDING_ROWS } from '../data/landing';
 import { SOCIAL } from '../data/links';
 import { TREATMENTS_SERVICES } from '../data/treatments';
-import { HeroFog } from './hero-fog';
+import { HeroSilk } from './hero-silk';
 import { IconWhatsapp } from './icons';
 
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [HeroFog, RouterLink, MoveAnimateDirective, MoveInViewDirective, VoltNativeButton, VoltBadge, VoltCard, VoltCardContent, LmnArrowRightIcon, LmnClockIcon, LmnMapPinIcon, IconWhatsapp],
+  imports: [HeroSilk, RouterLink, MoveAnimateDirective, MoveInViewDirective, VoltNativeButton, VoltBadge, VoltCard, VoltCardContent, LmnArrowRightIcon, LmnClockIcon, LmnMapPinIcon, IconWhatsapp],
   template: `
       <section class="relative overflow-hidden">
-        <app-hero-fog />
+        <app-hero-silk />
 
         <div class="container-page relative grid items-center gap-12 py-12 lg:min-h-[calc(100svh-9.5rem)] lg:grid-cols-[1.05fr_0.95fr] lg:py-10">
           <div class="text-center lg:text-left">
