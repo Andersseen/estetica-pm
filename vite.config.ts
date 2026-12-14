@@ -8,7 +8,7 @@ import nitro from '@analogjs/vite-plugin-nitro';
 import { angularLinker } from '@forge-cms/admin/vite';
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
+export default defineConfig(() => ({
   build: {
     target: ['es2022'],
   },
@@ -24,7 +24,7 @@ export default defineConfig(({ mode }) => ({
       ssr: true,
       // Todo estático salvo `/pages/price`, que lee los precios en cada visita.
       prerender: {
-        // `about.html` y no `about/index.html`: Pages lo sirve sin redirigir a una URL con barra.
+        // `about.html` y no `about/index.html`: se sirve sin redirigir a una URL con barra.
         autoSubfolderIndex: false,
         routes: [
           '/',
@@ -40,7 +40,9 @@ export default defineConfig(({ mode }) => ({
         ],
       },
       // Las opciones de Nitro van al mismo nivel que las de Analog.
-      preset: 'cloudflare-pages',
+      preset: 'cloudflare-module',
+      // La configuración de Cloudflare vive en `wrangler.jsonc`; Nitro no genera la suya.
+      cloudflare: { deployConfig: false, nodeCompat: true },
       // El panel vive solo en el navegador.
       routeRules: { '/admin/**': { ssr: false }, '/admin': { ssr: false } },
     }),
@@ -50,7 +52,7 @@ export default defineConfig(({ mode }) => ({
     globals: true,
     environment: 'jsdom',
     setupFiles: ['src/test-setup.ts'],
-    include: ['**/*.spec.ts'],
+    include: ['src/**/*.spec.ts'],
     reporters: ['default'],
   },
 }));

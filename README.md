@@ -13,8 +13,10 @@ Web de Paloma Molero, migrada de Next.js (monorepo Nx) a **Analog.js** con Angul
 ```bash
 pnpm install
 pnpm dev      # http://localhost:5173
-pnpm build    # dist/analog/public (Cloudflare Pages)
+pnpm build    # dist/analog (Cloudflare Workers)
 pnpm preview  # el build real en local, con D1 (necesita .dev.vars)
+pnpm lint && pnpm typecheck && pnpm test:ci
+pnpm e2e      # Playwright contra el build (antes: pnpm build)
 ```
 
 Las URLs se mantienen idénticas a las de Next (`/pages/about`, `/pages/services/facial`, …).
@@ -39,26 +41,60 @@ AUTH_SECRET=<openssl rand -base64 48>
 SETUP_TOKEN=<otro valor aleatorio>
 ```
 
-`pnpm build && pnpm preview` arranca en http://localhost:8788.
+`pnpm build && pnpm preview` arranca en http://localhost:8787.
 
-### Desplegar en Cloudflare Pages
+## Despliegue: Cloudflare Workers
 
-```bash
-pnpm exec wrangler d1 create estetica-pm        # copia el database_id a wrangler.toml
-pnpm exec wrangler pages project create estetica-pm --production-branch=main
-pnpm exec wrangler pages secret put AUTH_SECRET --project-name=estetica-pm
-pnpm exec wrangler pages secret put SETUP_TOKEN --project-name=estetica-pm
-pnpm build && pnpm exec wrangler pages deploy
-```
+Las páginas prerenderizadas y los ficheros estáticos los sirve Cloudflare sin ejecutar código. El Worker solo se ejecuta para `/pages/price`, `/admin`, `/api/*` y las direcciones que no existen. La configuración está en `wrangler.jsonc`.
 
-Después, una sola vez, crea el administrador (carga también los precios iniciales):
+| Entorno | Cuándo | Worker | Base D1 |
+| --- | --- | --- | --- |
+| Preproducción | cada pull request (`pr-<número>-estetica-pm-pre.<subdominio>.workers.dev`) | `estetica-pm-pre` | `estetica-pm-pre` |
+| Producción | cada push a `main` | `estetica-pm` | `estetica-pm` |
 
-```bash
-curl -X POST https://<dominio>/api/bootstrap-admin \
-  -H 'content-type: application/json' -H 'x-setup-token: <SETUP_TOKEN>' \
-  -d '{"email":"<correo>","password":"<contraseña larga>"}'
-```
+Todos los pull requests comparten la base de preproducción. Producción no se toca desde un PR.
+
+### Puesta en marcha (una sola vez)
+
+1. Inicia sesión y crea las dos bases. Copia cada `database_id` a `wrangler.jsonc`.
+
+   ```bash
+   pnpm exec wrangler login
+   pnpm exec wrangler d1 create estetica-pm
+   pnpm exec wrangler d1 create estetica-pm-pre
+   ```
+
+2. Primer despliegue de cada Worker (las versiones de PR necesitan que ya exista) y sus secretos. Usa valores distintos en cada entorno (`openssl rand -base64 48`).
+
+   ```bash
+   pnpm build
+   pnpm deploy:pre
+   pnpm deploy:pro
+   pnpm exec wrangler secret put AUTH_SECRET --env preview
+   pnpm exec wrangler secret put SETUP_TOKEN --env preview
+   pnpm exec wrangler secret put AUTH_SECRET --env=""
+   pnpm exec wrangler secret put SETUP_TOKEN --env=""
+   ```
+
+3. Crea el administrador de cada entorno (carga también los precios iniciales):
+
+   ```bash
+   curl -X POST https://<dominio>/api/bootstrap-admin \
+     -H 'content-type: application/json' -H 'x-setup-token: <SETUP_TOKEN>' \
+     -d '{"email":"<correo>","password":"<contraseña larga>"}'
+   ```
+
+4. En GitHub (*Settings*):
+   - *Secrets and variables → Actions → Secrets*: `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_API_TOKEN` (plantilla *Edit Cloudflare Workers*, con permiso *D1 Edit* añadido).
+   - *Variables*: `CLOUDFLARE_DEPLOY` = `true`. Sin ella, CI prueba pero no despliega.
+   - *Branches*: protege `main` y exige los dos checks de CI antes de fusionar.
 
 Las cuentas del cliente se crean en `/admin/users` con el rol `editor`.
 
-Antes de cada cambio de esquema, copia de seguridad: `pnpm exec wrangler d1 export estetica-pm --remote --output backup.sql`.
+### Dominio propio
+
+El DNS del dominio tiene que estar en Cloudflare. Añádelo al Worker `estetica-pm` (*Settings → Domains & Routes*) y define la variable `PRODUCTION_URL`. Hazlo cuando producción esté comprobada; hasta entonces la web actual sigue en Vercel.
+
+### Copias de seguridad
+
+Antes de cada cambio de esquema: `pnpm exec wrangler d1 export estetica-pm --remote --output backup.sql`.
