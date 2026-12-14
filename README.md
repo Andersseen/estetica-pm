@@ -71,9 +71,9 @@ Every page is prerendered except `/pages/price`, which is rendered on each visit
 
 Prices are edited at `/admin`. Client accounts are created in `/admin/users` with the `editor` role. Image uploads are not supported yet (that would need R2).
 
-### Free plan limits
+### Plan and limits
 
-The static pages and the API fit comfortably in the Workers Free plan. Server-rendering `/pages/price` (and the 404 page) does not: it measured 43–277 ms of CPU per request, and the free limit is 10 ms.
+It runs on the Workers Paid plan. Server-rendering `/pages/price` measured 43–277 ms of CPU per request, well over the 10 ms of the Free plan. The paid plan includes 30 million CPU milliseconds a month (shared by every Worker in the account), roughly 100,000 price page renders at the worst measured cost.
 
 ## Environments and CI/CD
 
