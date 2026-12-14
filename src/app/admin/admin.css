@@ -1,0 +1,45 @@
+/*
+ * Ajustes sobre el panel de ForgeCMS, que aún no permite configurarlos. Dependen de su marcado:
+ * revisarlos al actualizar `@forge-cms/admin`.
+ */
+
+/* Modal de edición: el original mide 32rem. */
+forge-collection-form [role='dialog'] > volt-card {
+  max-width: 60rem;
+}
+
+/* Cada tratamiento en una línea: número, nombre, precio, variante y quitar. */
+@media (min-width: 48rem) {
+  forge-collection-form [role='dialog'] [role='group'][aria-label*=' row '] {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 2fr) minmax(0, 1fr) 6rem auto;
+    align-items: start;
+    column-gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+
+    & > * {
+      margin: 0;
+      grid-row: 1;
+    }
+    & > [data-forge-row-action] {
+      display: contents;
+    }
+    [data-forge-row-action] > span {
+      grid-area: 1 / 1;
+      margin-top: 2rem;
+    }
+    [data-forge-row-action] > volt-button {
+      grid-area: 1 / 5;
+      margin-top: 1.5rem;
+    }
+    & > forge-field-control:nth-of-type(1) {
+      grid-column: 2;
+    }
+    & > forge-field-control:nth-of-type(2) {
+      grid-column: 3;
+    }
+    & > forge-field-control:nth-of-type(3) {
+      grid-column: 4;
+    }
+  }
+}

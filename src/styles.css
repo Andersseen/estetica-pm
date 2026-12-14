@@ -2,6 +2,10 @@
 @import '@voltui/components/themes.css';
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/cormorant-garamond';
+@import './app/admin/admin.css';
+
+/* Las clases que usa el panel de ForgeCMS. */
+@source '../node_modules/@forge-cms/admin';
 
 @theme inline {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
@@ -103,6 +107,13 @@
   border-radius: 0 0 2.5rem 2.5rem;
   box-shadow: 0 24px 50px rgb(0 0 0 / 0.3);
 }
+.footer-reveal {
+  /* El footer empieza por debajo de la cortina: así las esquinas redondeadas lo dejan ver. */
+  margin-top: -2.5rem;
+  padding-top: 2.5rem;
+  /* El desplazamiento de la animación no debe alargar la página. */
+  overflow: clip;
+}
 @media (min-height: 700px) {
   .footer-reveal {
     position: sticky;
@@ -121,8 +132,8 @@
 }
 @keyframes footer-rise {
   from {
-    opacity: 0.2;
-    translate: 0 5rem;
+    opacity: 0.5;
+    translate: 0 2.5rem;
   }
 }
 
@@ -172,7 +183,48 @@ app-social-rail ul {
   }
 }
 
+/*
+ * Menú móvil. Volt UI pide animaciones con clases que aquí no existen, así que entraba de golpe.
+ * La salida tiene que ser una animación CSS: es lo que el diálogo espera antes de desmontarse.
+ */
+.menu-panel {
+  animation: menu-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.menu-panel[data-exit] {
+  animation: menu-out 0.3s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.menu-overlay {
+  animation: overlay-in 0.35s ease-out both;
+}
+.menu-overlay[data-exit] {
+  animation: overlay-out 0.3s ease-in both;
+}
+@keyframes menu-in {
+  from {
+    translate: 100% 0;
+  }
+}
+@keyframes menu-out {
+  to {
+    translate: 100% 0;
+  }
+}
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes overlay-out {
+  to {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .menu-panel,
+  .menu-overlay {
+    animation-duration: 1ms !important;
+  }
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {

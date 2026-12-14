@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/api/*", "/pages/price", "/pages/price/", "/admin", "/admin/*"],
+  "exclude": []
+}
