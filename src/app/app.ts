@@ -12,7 +12,7 @@ import { WhatsappFab } from './ui/whatsapp-fab';
   imports: [RouterOutlet, Header, Footer, SocialRail, WhatsappFab],
   template: `
     <app-header [links]="links" />
-    <main class="min-h-[70dvh]">
+    <main class="relative z-10 min-h-[calc(100dvh-4rem)] bg-canvas">
       <router-outlet />
     </main>
     <app-footer [navLinks]="links" />

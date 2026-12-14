@@ -94,6 +94,39 @@
 }
 
 /*
+ * Footer tipo cortina: queda quieto al fondo de la ventana y la página, por encima, lo va
+ * descubriendo al subir. Solo si la ventana es lo bastante alta para verlo entero.
+ */
+.curtain-edge {
+  position: relative;
+  z-index: 10;
+  border-radius: 0 0 2.5rem 2.5rem;
+  box-shadow: 0 24px 50px rgb(0 0 0 / 0.3);
+}
+@media (min-height: 700px) {
+  .footer-reveal {
+    position: sticky;
+    bottom: 0;
+  }
+  /* El contenido sube un poco a la vez que se descubre (donde haya animaciones por scroll). */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .footer-content {
+        animation: footer-rise linear both;
+        animation-timeline: scroll(root);
+        animation-range: calc(100% - 22rem) 100%;
+      }
+    }
+  }
+}
+@keyframes footer-rise {
+  from {
+    opacity: 0.2;
+    translate: 0 5rem;
+  }
+}
+
+/*
  * Transición entre páginas (View Transitions nativas, activadas en app.config.ts):
  * una cortina champán cruza de izquierda a derecha. La página anterior se recorta primero y la
  * nueva entra un poco después; el hueco entre ambas es la cortina (el fondo del image-pair).

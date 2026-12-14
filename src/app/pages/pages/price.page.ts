@@ -20,9 +20,9 @@ const cleanName = (name: string) => name.replace(/^[\s·]+/, '');
           <p class="eyebrow" move="fade-up" [moveDelay]="150">Tarifas</p>
           <h1 class="title-xl mt-3" move="fade-up" [moveDelay]="250">Precios</h1>
         </header>
-        <div class="gap-5 md:columns-2 lg:columns-3">
+        <div class="grid items-start gap-5 md:grid-cols-2 lg:grid-cols-3">
           @for (section of prices; track section.id) {
-            <volt-card class="mb-5 block break-inside-avoid" moveInView="fade-up" [moveDelay]="($index % 3) * 120">
+            <volt-card class="block" moveInView="fade-up" [moveDuration]="900" [moveDelay]="delay($index)">
               <volt-card-header class="pb-2">
                 <h2 class="text-2xl font-semibold capitalize">{{ section.name.toLowerCase() }}</h2>
               </volt-card-header>
@@ -44,6 +44,14 @@ const cleanName = (name: string) => name.replace(/^[\s·]+/, '');
   `,
 })
 export default class PricePage {
+  /**
+   * Una tarjeta tras otra. La primera fila espera a que pase la cortina de la transición de
+   * página; si no, la animación ocurre detrás de ella y no se ve.
+   */
+  protected delay(index: number): number {
+    return index < 3 ? 700 + index * 220 : (index % 3) * 180;
+  }
+
   protected readonly prices = TREATMENT_PRICES.map((section) => ({
     ...section,
     treatments: section.treatments.map((t) => ({

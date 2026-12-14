@@ -8,9 +8,12 @@ import { IconFacebook, IconInstagram, IconWhatsapp } from './icons';
 @Component({
   selector: 'app-footer',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // Sin caja propia: así el footer puede quedarse fijo respecto a toda la página.
+  host: { class: 'contents' },
   imports: [RouterLink, MoveInViewDirective, VoltNativeButton, IconFacebook, IconInstagram, IconWhatsapp],
   template: `
-    <section class="border-t border-line bg-panel">
+    <!-- Borde inferior de la "cortina": se levanta y descubre el footer. -->
+    <section class="curtain-edge border-t border-line bg-canvas">
       <div class="container-page flex flex-col items-center gap-5 py-16 text-center" moveInView="fade-up">
         <p class="eyebrow">Te esperamos</p>
         <h2 class="title-lg max-w-xl">Reserva tu cita en el Barrio de las Letras</h2>
@@ -23,9 +26,10 @@ import { IconFacebook, IconInstagram, IconWhatsapp } from './icons';
       </div>
     </section>
 
-    <footer class="border-t border-line">
-      <div class="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
+    <footer class="footer-reveal bg-panel" (focusin)="reveal($event)">
+      <div class="footer-content">
+      <div class="container-page grid grid-cols-2 gap-x-6 gap-y-7 pb-8 pt-12 lg:grid-cols-[1.5fr_1fr_1fr_0.8fr] lg:gap-10 lg:pt-16">
+        <div class="col-span-2 lg:col-span-1">
           <p class="font-display text-2xl font-semibold">Paloma Molero</p>
           <p class="mt-2 text-sm text-soft">Centro de estética avanzada desde 1988.</p>
           <p class="mt-4 text-sm">{{ contact.address }}</p>
@@ -56,6 +60,7 @@ import { IconFacebook, IconInstagram, IconWhatsapp } from './icons';
         </div>
       </div>
       <p class="container-page border-t border-line py-6 pr-24 text-xs text-soft">Estética Paloma Molero © {{ year }}</p>
+      </div>
     </footer>
   `,
 })
@@ -64,4 +69,11 @@ export class Footer {
   protected readonly social = SOCIAL;
   protected readonly contact = CONTACT;
   protected readonly year = new Date().getFullYear();
+
+  /** Con teclado, un enlace tapado por la cortina no se vería: se baja hasta el final. */
+  protected reveal(event: FocusEvent): void {
+    if ((event.target as Element).matches(':focus-visible')) {
+      window.scrollTo({ top: document.documentElement.scrollHeight });
+    }
+  }
 }
