@@ -7,11 +7,18 @@ documents in access-controlled storage.
 | Image | Status | Source and creation | Commercial use and attribution |
 | --- | --- | --- | --- |
 | `/img/body-care-still-life.webp` | VERIFIED | OpenAI image generation in ChatGPT, 14 December 2026. Created for this site from a text prompt describing folded towels, wooden massage tools and an unbranded ceramic bowl. | The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) assign OpenAI’s rights in outputs to the user to the extent permitted by law. No provider credit is specified for this asset under those terms. |
-| `/img/hero-facial.webp` | UNVERIFIED | Vertical crop of `/1.webp` (photo carried over from the previous site), resized to 900 × 1500. | Original source and licence not documented yet. |
+| `/img/facial-massage-portrait.webp` and `/img/facial-massage-card.webp` | VERIFIED | OpenAI image generation in ChatGPT, 14 December 2026. Generated from a text prompt describing seated facial massage with fingers resting on the temple. Two crops of the same original for the home mosaic and treatment card. | The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) assign OpenAI’s rights in outputs to the user to the extent permitted by law. No provider credit is specified for this asset under those terms. |
+| `/img/facial-care.webp` | VERIFIED | OpenAI image generation in ChatGPT, 14 December 2026. Generated from a text prompt describing facial care with a cotton pad, for the home mosaic and facial introduction. | The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) assign OpenAI’s rights in outputs to the user to the extent permitted by law. No provider credit is specified for this asset under those terms. |
+| `/img/manicure-detail.webp` | VERIFIED | OpenAI image generation in ChatGPT, 14 December 2026. Generated from a text prompt describing a technician filing a fingernail, for the home mosaic and manicure service header. | The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) assign OpenAI’s rights in outputs to the user to the extent permitted by law. No provider credit is specified for this asset under those terms. |
+| `/img/diode-laser-detail.webp` | VERIFIED | OpenAI image generation in ChatGPT, 14 December 2026. Generated from a text prompt describing illustrative diode laser treatment with an unbranded handpiece, for the home laser introduction. | The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) assign OpenAI’s rights in outputs to the user to the extent permitted by law. No provider credit is specified for this asset under those terms. |
+| `/img/tanning-detail.webp` | VERIFIED | OpenAI image generation in ChatGPT, 14 December 2026. Generated from a text prompt describing an illustration of a warm skin tone, for the home tanning introduction and tanning service header. | The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) assign OpenAI’s rights in outputs to the user to the extent permitted by law. No provider credit is specified for this asset under those terms. |
+| `/img/brow-care.webp` | VERIFIED | OpenAI image generation in ChatGPT, 14 December 2026. Generated from a text prompt describing a technician brushing an eyebrow, for the home introduction to other treatments. | The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) assign OpenAI’s rights in outputs to the user to the extent permitted by law. No provider credit is specified for this asset under those terms. |
 
 The image illustrates the body-care sections on the home page and the corporal
 services page. It depicts a generated still life. The source raster was resized
 to 1920 × 1280 and encoded as WebP.
+
+The six new photographs were generated from text prompts without source photos. They illustrate services and do not depict the actual salon, staff, clients, or equipment.
 
 ## Recording additional assets
 

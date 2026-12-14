@@ -10,7 +10,7 @@ export interface LandingRow {
 export const LANDING_ROWS: LandingRow[] = [
   {
     title: 'Tratamientos faciales',
-    img: '/img/44.webp',
+    img: '/img/facial-care.webp',
     alt: 'Tratamientos faciales',
     route: '/pages/services/facial',
     paragraphs: [
@@ -28,7 +28,7 @@ export const LANDING_ROWS: LandingRow[] = [
   },
   {
     title: 'Depilación diodo alta potencia',
-    img: '/img/13.webp',
+    img: '/img/diode-laser-detail.webp',
     alt: 'Depilación láser',
     route: '/pages/services/laser',
     paragraphs: [
@@ -38,7 +38,7 @@ export const LANDING_ROWS: LandingRow[] = [
   },
   {
     title: 'Bronceado',
-    img: '/img/26.webp',
+    img: '/img/tanning-detail.webp',
     alt: 'Bronceado',
     route: '/pages/services/bronceado',
     bullets: ['Caña de azúcar', 'Cabina vertical de rayos UVA'],
@@ -54,8 +54,8 @@ export const LANDING_ROWS: LandingRow[] = [
   },
   {
     title: 'Otros tratamientos',
-    img: '/img/46.webp',
-    alt: 'Otros tratamientos',
+    img: '/img/brow-care.webp',
+    alt: 'Cepillado de cejas',
     route: '/pages/services/other',
     bullets: [
       'Lifting y tinte de pestañas',
