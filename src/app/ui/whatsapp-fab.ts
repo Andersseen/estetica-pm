@@ -19,7 +19,7 @@ import { IconWhatsapp } from './icons';
       aria-label="Reservar por WhatsApp"
       moveWhileHover="lift"
       moveWhileTap="press"
-      class="fixed bottom-5 right-5 z-40 size-14 rounded-full bg-[#1f7a4d] text-xl text-white shadow-lg hover:bg-[#186340]"
+      class="fixed bottom-5 left-5 z-40 size-14 rounded-full bg-[#1f7a4d] text-xl text-white shadow-lg hover:bg-[#186340]"
     >
       <app-icon-whatsapp />
     </a>

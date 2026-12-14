@@ -12,7 +12,8 @@ export const tarifas = defineCollection({
   slug: 'tarifas',
   admin: {
     label: 'Precios',
-    description: 'Cada documento es una tarjeta de la página de precios.',
+    description:
+      'Cada documento es una tarjeta de la página de precios. "Variante" sangra la línea bajo la anterior.',
     useAsTitle: 'titulo',
     defaultColumns: ['titulo', 'orden'],
   },
@@ -23,8 +24,8 @@ export const tarifas = defineCollection({
       label: 'Tratamientos',
       fields: {
         nombre: defineField.text({ label: 'Nombre', required: true }),
-        precio: defineField.text({ label: 'Precio (por ejemplo "47 €" o "Consultar")' }),
-        variante: defineField.boolean({ label: 'Es una variante del tratamiento anterior' }),
+        precio: defineField.text({ label: 'Precio' }),
+        variante: defineField.boolean({ label: 'Variante' }),
       },
     }),
   },

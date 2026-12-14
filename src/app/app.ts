@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { LINKS } from './data/links';
+import { BackToTop } from './ui/back-to-top';
 import { Footer } from './ui/footer';
 import { Header } from './ui/header';
 import { SocialRail } from './ui/social-rail';
@@ -11,7 +12,7 @@ import { WhatsappFab } from './ui/whatsapp-fab';
 @Component({
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, Header, Footer, SocialRail, WhatsappFab],
+  imports: [RouterOutlet, Header, Footer, SocialRail, WhatsappFab, BackToTop],
   template: `
     @if (isAdmin()) {
       <router-outlet />
@@ -22,7 +23,8 @@ import { WhatsappFab } from './ui/whatsapp-fab';
       </main>
       <app-footer [navLinks]="links" />
       <app-social-rail />
-      <app-whatsapp-fab class="md:hidden" />
+      <app-whatsapp-fab />
+      <app-back-to-top />
     }
   `,
 })

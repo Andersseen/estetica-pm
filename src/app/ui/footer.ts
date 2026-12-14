@@ -59,7 +59,7 @@ import { IconFacebook, IconInstagram, IconWhatsapp } from './icons';
           </div>
         </div>
       </div>
-      <p class="container-page border-t border-line py-6 pr-24 text-xs text-soft">Estética Paloma Molero © {{ year }}</p>
+      <p class="container-page border-t border-line py-6 pl-24 pr-24 text-xs text-soft xl:pl-14">Estética Paloma Molero © {{ year }}</p>
       </div>
     </footer>
   `,

@@ -15,6 +15,7 @@ import {
   VoltNavigationMenuList,
   VoltNavigationMenuTrigger,
 } from '@voltui/components';
+import { MoveAnimateDirective } from 'angular-movement';
 import { LmnBars3Icon } from 'lumen-icons/bars-3';
 import { LmnXMarkIcon } from 'lumen-icons/x-mark';
 import { NavigationLink } from '../data/links';
@@ -43,6 +44,7 @@ const TREATMENTS_ROUTE = '/pages/treatment';
     VoltDrawerContent,
     VoltDrawerTitle,
     VoltDrawerClose,
+    MoveAnimateDirective,
     LmnBars3Icon,
     LmnXMarkIcon,
     Logo,
@@ -102,8 +104,8 @@ const TREATMENTS_ROUTE = '/pages/treatment';
     </header>
 
     <ng-template #menu let-close="close">
-      <div voltDrawerOverlay></div>
-      <div voltDrawerContent side="right">
+      <div voltDrawerOverlay class="menu-overlay"></div>
+      <div voltDrawerContent side="right" class="menu-panel">
         <div class="flex items-center justify-between border-b border-line p-4">
           <h2 voltDrawerTitle>Menú</h2>
           <volt-drawer-close><lmn-x-mark [size]="20" /></volt-drawer-close>
@@ -111,7 +113,8 @@ const TREATMENTS_ROUTE = '/pages/treatment';
         <nav class="overflow-y-auto p-5" aria-label="Móvil">
           <ul>
             @for (item of links(); track item.route) {
-              <li class="border-b border-line last:border-0">
+              <!-- Los enlaces entran uno tras otro mientras el panel termina de llegar. -->
+              <li class="border-b border-line last:border-0" move="fade-left" [moveDuration]="500" [moveDelay]="120 + $index * 60">
                 <a [routerLink]="item.route" (click)="close()" class="block py-3 font-display text-2xl">{{ item.label }}</a>
                 @if (item.route === treatmentsRoute) {
                   <ul class="pb-3">
