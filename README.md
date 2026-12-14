@@ -80,7 +80,7 @@ It runs on the Workers Paid plan. Server-rendering `/pages/price` measured 43–
 | Environment | Trigger | Worker | D1 database |
 | --- | --- | --- | --- |
 | Preview | every pull request (`pr-<number>-estetica-pm-pre.<subdomain>.workers.dev`) | `estetica-pm-pre` | `estetica-pm-pre` |
-| Production | every push to `main` | `estetica-pm` | `estetica-pm` |
+| Production | every push to `main`, or a manual run of the CI workflow | `estetica-pm` | `estetica-pm` |
 
 GitHub Actions runs lint, type check, unit tests, build and end-to-end tests. Only a build that passed them is deployed, followed by a smoke test. All pull requests share the preview database; production is never touched from a PR.
 

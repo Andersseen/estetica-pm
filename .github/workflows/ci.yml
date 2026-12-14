@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Redeploy production by hand, e.g. after rotating a secret.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -113,7 +115,10 @@ jobs:
   production:
     name: Deploy production
     needs: [checks, e2e]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CLOUDFLARE_DEPLOY == 'true'
+    if: >-
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      github.ref == 'refs/heads/main' &&
+      vars.CLOUDFLARE_DEPLOY == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
