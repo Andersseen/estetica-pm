@@ -47,19 +47,16 @@ import { IconWhatsapp } from './icons';
             </dl>
           </div>
 
-          <div class="relative mx-auto grid w-full max-w-lg grid-cols-[1.35fr_1fr] items-center gap-3 sm:gap-4">
-            <div move="blur-in" [moveDuration]="1200" [moveDelay]="200">
-              <img src="/img/hero-facial.webp" width="900" height="1500" alt="Masaje facial en el centro" fetchpriority="high" class="aspect-[3/5] w-full rounded-t-full rounded-b-3xl object-cover shadow-2xl" />
+          <div class="relative mx-auto w-full max-w-lg">
+            <!-- Mosaico: dos columnas con los cortes a distinta altura. -->
+            <div class="grid aspect-[16/15] grid-cols-2 grid-rows-10 gap-3">
+              @for (photo of mosaic; track photo.src) {
+                <div [class]="'min-h-0 ' + photo.cell" move="zoom-in" [moveDuration]="900" [moveDelay]="200 + $index * 140">
+                  <img [src]="photo.src" [alt]="photo.alt" fetchpriority="high" class="size-full rounded-3xl object-cover shadow-xl" />
+                </div>
+              }
             </div>
-            <div class="space-y-3 sm:space-y-4">
-              <div move="fade-left" [moveDuration]="1000" [moveDelay]="450">
-                <img src="/img/44.webp" alt="Tratamiento facial" class="aspect-[4/5] w-full rounded-3xl object-cover shadow-xl" />
-              </div>
-              <div move="fade-left" [moveDuration]="1000" [moveDelay]="650">
-                <img src="/img/body-care-still-life.webp" alt="Útiles de maderoterapia" class="aspect-square w-full rounded-3xl object-cover shadow-xl" />
-              </div>
-            </div>
-            <div class="absolute -bottom-4 left-0 sm:-left-6" move="fade-up" [moveDelay]="900">
+            <div class="absolute -bottom-10 left-0 sm:-left-8" move="fade-up" [moveDelay]="900">
               <volt-card class="block shadow-2xl">
                 <volt-card-content class="flex items-center gap-3 p-4">
                   <lmn-clock [size]="24" />
@@ -143,6 +140,12 @@ import { IconWhatsapp } from './icons';
 export class Home {
   protected readonly rows = LANDING_ROWS;
   protected readonly treatments = TREATMENTS_SERVICES;
+  protected readonly mosaic = [
+    { src: '/img/hero-facial.webp', alt: 'Masaje facial en el centro', cell: 'col-start-1 row-start-1 row-span-6' },
+    { src: '/img/44.webp', alt: 'Tratamiento facial', cell: 'col-start-2 row-start-1 row-span-4' },
+    { src: '/img/20.webp', alt: 'Manicura y pedicura', cell: 'col-start-1 row-start-7 row-span-4' },
+    { src: '/img/body-care-still-life.webp', alt: 'Útiles de maderoterapia', cell: 'col-start-2 row-start-5 row-span-6' },
+  ];
   protected readonly stats = [
     { value: `${new Date().getFullYear() - 1988}`, label: 'años de experiencia' },
     { value: `${TREATMENTS_SERVICES.length}`, label: 'áreas de tratamiento' },

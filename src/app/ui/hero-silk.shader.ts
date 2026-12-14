@@ -54,8 +54,8 @@ void main() {
 
   // Remolino amplio alrededor del puntero, proporcional a lo que se está moviendo.
   vec2 d = p - pointer;
-  float reach = exp(-dot(d, d) * 2.4);
-  float angle = energy * reach * 1.1;
+  float reach = exp(-dot(d, d) * 1.6);
+  float angle = energy * reach * 0.16;
   d = mat2(cos(angle), sin(angle), -sin(angle), cos(angle)) * d;
   p = pointer + d - velocity * reach;
 

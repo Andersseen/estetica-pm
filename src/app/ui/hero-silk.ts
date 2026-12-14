@@ -120,7 +120,7 @@ function start(host: HTMLElement, canvas: HTMLCanvasElement): (() => void) | und
   const draw = () => {
     gl.uniform1f(u.time, time);
     gl.uniform2f(u.pointer, pointer.x, pointer.y);
-    gl.uniform2f(u.velocity, velocity.x * 0.22, velocity.y * 0.22);
+    gl.uniform2f(u.velocity, velocity.x * 0.04, velocity.y * 0.04);
     gl.uniform1f(u.energy, energy);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
@@ -132,20 +132,20 @@ function start(host: HTMLElement, canvas: HTMLCanvasElement): (() => void) | und
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
 
-    const ease = 1 - Math.exp(-dt / 0.28);
+    const ease = 1 - Math.exp(-dt / 0.7);
     const dx = (target.x - pointer.x) * ease;
     const dy = (target.y - pointer.y) * ease;
     pointer.x += dx;
     pointer.y += dy;
 
-    // La inercia sube rápido y se apaga despacio.
-    const speed = Math.min(Math.hypot(dx, dy) / dt, 1.4);
-    energy += (speed - energy) * (1 - Math.exp(-dt / (speed > energy ? 0.3 : 1.4)));
-    const drag = 1 - Math.exp(-dt / 0.45);
+    // El puntero apenas se nota: la inercia sube y se apaga despacio.
+    const speed = Math.min(Math.hypot(dx, dy) / dt, 0.8);
+    energy += (speed - energy) * (1 - Math.exp(-dt / (speed > energy ? 0.9 : 2)));
+    const drag = 1 - Math.exp(-dt / 1);
     velocity.x += (Math.max(-1, Math.min(1, dx / dt)) - velocity.x) * drag;
     velocity.y += (Math.max(-1, Math.min(1, dy / dt)) - velocity.y) * drag;
 
-    time += dt * (1 + energy * 2.2);
+    time += dt * (1 + energy * 0.25);
     draw();
   };
 
