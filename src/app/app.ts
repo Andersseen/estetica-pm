@@ -3,19 +3,19 @@ import { RouterOutlet } from '@angular/router';
 import { LINKS } from './data/links';
 import { Footer } from './ui/footer';
 import { Header } from './ui/header';
-import { StickyIcons } from './ui/sticky-icons';
+import { WhatsappFab } from './ui/whatsapp-fab';
 
 @Component({
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, Header, StickyIcons, Footer],
+  imports: [RouterOutlet, Header, Footer, WhatsappFab],
   template: `
     <app-header [links]="links" />
-    <app-sticky-icons />
-    <main class="relative z-10 min-h-screen" style="background: var(--main-color)">
+    <main class="min-h-[70dvh]">
       <router-outlet />
     </main>
     <app-footer [navLinks]="links" />
+    <app-whatsapp-fab />
   `,
 })
 export class App {

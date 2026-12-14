@@ -1,86 +1,97 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MoveInViewDirective } from 'angular-movement';
+import { MoveAnimateDirective, MoveInViewDirective } from 'angular-movement';
 import { VoltNativeButton } from '@voltui/components';
-import { LmnArrowUturnLeftIcon } from 'lumen-icons/arrow-uturn-left';
+import { LmnArrowRightIcon } from 'lumen-icons/arrow-right';
 import { LANDING_ROWS } from '../data/landing';
+import { SOCIAL } from '../data/links';
+import { IconWhatsapp } from './icons';
 import { PageWrapper } from './page-wrapper';
-import { VantaFog } from './vanta-fog';
 
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, MoveInViewDirective, VoltNativeButton, LmnArrowUturnLeftIcon, PageWrapper, VantaFog],
+  imports: [RouterLink, MoveAnimateDirective, MoveInViewDirective, VoltNativeButton, LmnArrowRightIcon, IconWhatsapp, PageWrapper],
   template: `
     <app-page-wrapper>
-      <section class="shadow-lg">
-        <div class="relative">
-          <app-vanta-fog />
-          <header class="absolute inset-0 z-10 flex items-center justify-center">
-            <div class="text-center text-white">
-              <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-8xl xl:text-9xl">Paloma Molero</h1>
-              <p class="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl">Centro de estética avanzada</p>
+      <section class="relative flex min-h-[calc(100svh-4rem)] items-center">
+        <div class="fog" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="container-page relative grid items-center gap-10 py-14 lg:grid-cols-[1.15fr_0.85fr]">
+          <div class="text-center lg:text-left" move="fade-up" [moveDuration]="800">
+            <p class="eyebrow !text-ink">Barrio de las Letras · Madrid · desde 1988</p>
+            <h1 class="mt-5 font-display text-6xl font-medium leading-[0.95] sm:text-8xl xl:text-9xl">Paloma Molero</h1>
+            <p class="mt-4 font-display text-2xl italic sm:text-3xl">Centro de estética avanzada</p>
+            <div class="mt-9 flex flex-wrap justify-center gap-3 lg:justify-start">
+              <a voltButton size="lg" [href]="whatsapp" target="_blank" rel="noreferrer"><app-icon-whatsapp /> Reservar cita</a>
+              <a voltButton size="lg" variant="outline" routerLink="/pages/treatment">Ver tratamientos</a>
             </div>
-          </header>
+          </div>
+          <div class="mx-auto w-full max-w-xs sm:max-w-sm" move="fade-left" [moveDuration]="900" [moveDelay]="150">
+            <img src="/img/49.webp" alt="Tratamiento facial en el centro" fetchpriority="high" class="aspect-[3/4] w-full rounded-t-full rounded-b-2xl object-cover shadow-2xl" />
+          </div>
         </div>
+      </section>
 
-        <section class="mx-auto my-24 w-full shadow-lg md:px-6">
-          <div class="pb-24">
-            <h2 class="mb-16 text-center text-xl font-bold uppercase sm:text-4xl">Nuestros tratamintos y servicios</h2>
-            @for (row of rows; track row.route; let odd = $odd) {
-              <div class="mb-16 flex flex-wrap" [class.lg:flex-row-reverse]="odd">
-                <div
-                  class="mb-6 w-full shrink-0 grow-0 basis-auto lg:mb-0 lg:w-6/12"
-                  [class]="odd ? 'lg:pl-6' : 'lg:pr-6'"
-                  [moveInView]="odd ? 'fade-left' : 'fade-right'"
-                >
-                  <div class="relative overflow-hidden rounded-lg shadow-lg dark:shadow-black/20">
-                    <img [src]="row.img" [alt]="row.alt" class="w-full" loading="lazy" />
-                  </div>
-                </div>
-                <div class="align-center flex w-full shrink-0 grow-0 basis-auto flex-col justify-center lg:w-6/12 lg:pl-6">
-                  <h3 class="mb-4 text-center text-xl font-bold uppercase sm:text-4xl">{{ row.title }}</h3>
-                  @for (p of row.paragraphs ?? []; track $index) {
-                    <p class="mb-6 px-8 pl-12 text-justify sm:p-4">{{ p }}</p>
-                  }
-                  @for (b of row.bullets ?? []; track $index) {
-                    <h6 class="mb-2 px-12 text-xl font-bold sm:py-2">{{ b }}</h6>
-                  }
-                  <div class="mt-2 flex justify-end px-4 sm:justify-start md:mt-4">
-                    <a voltButton variant="outline" [routerLink]="row.route">
-                      <lmn-arrow-uturn-left [size]="20" /> LEER MÁS
-                    </a>
-                  </div>
-                </div>
-              </div>
-            }
-          </div>
-        </section>
+      <section class="container-page py-20 text-center" moveInView="fade-up">
+        <p class="eyebrow">El centro</p>
+        <p class="mx-auto mt-5 max-w-3xl font-display text-2xl leading-snug sm:text-3xl">
+          Cuidamos de tu cuerpo, tu salud y tu belleza combinando la tecnología más actual con primeras marcas en cosmética.
+        </p>
+        <a voltButton variant="link" class="mt-4" routerLink="/pages/about">Conoce nuestro centro</a>
+      </section>
 
-        <section>
-          <div class="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-            <div class="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:items-stretch">
-              <div class="grid place-content-center rounded p-6 sm:p-8">
-                <div class="mx-auto max-w-md text-center lg:text-left">
-                  <h2 class="text-xl font-bold sm:text-3xl">Productos</h2>
-                  <p class="mt-4">También vendemos productos de Jorge de la Garza y Germaine de Capuccini</p>
-                  <p class="mt-4 font-semibold">Cruelty free and vegan</p>
-                  <p class="mt-4">Pregunta en nuestro centro de estética</p>
-                </div>
+      <section class="container-page pb-24" aria-labelledby="servicios">
+        <div class="mb-12 text-center">
+          <p class="eyebrow">Qué hacemos</p>
+          <h2 id="servicios" class="title-xl mt-3">Nuestros tratamientos y servicios</h2>
+        </div>
+        <div class="space-y-16 lg:space-y-24">
+          @for (row of rows; track row.route; let odd = $odd) {
+            <article class="grid items-center gap-7 lg:grid-cols-2 lg:gap-16">
+              <div class="overflow-hidden rounded-2xl" [class]="odd ? 'lg:order-2' : ''" moveInView="fade-up">
+                <img [src]="row.img" [alt]="row.alt" loading="lazy" class="aspect-[4/3] w-full object-cover" />
               </div>
-              <div class="lg:col-span-2 lg:py-8">
-                <ul class="grid grid-cols-2 gap-4">
-                  <li><img src="/gc.webp" alt="Germaine de Capuccini" class="m-5 w-full" loading="lazy" /></li>
-                  <li><img src="/jdlg.webp" alt="Jorge de la Garza" class="m-5 w-full" loading="lazy" /></li>
-                </ul>
+              <div moveInView="fade-up" [moveDelay]="120">
+                <p class="font-display text-2xl text-accent-ink">0{{ $index + 1 }}</p>
+                <h3 class="title-lg mt-2">{{ row.title }}</h3>
+                @for (p of row.paragraphs ?? []; track $index) {
+                  <p class="lead mt-4">{{ p }}</p>
+                }
+                @if (row.bullets) {
+                  <ul class="mt-5 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+                    @for (b of row.bullets; track b) {
+                      <li class="border-b border-line pb-2 text-sm">{{ b }}</li>
+                    }
+                  </ul>
+                }
+                <a voltButton variant="outline" class="mt-7" [routerLink]="row.route">
+                  Leer más <lmn-arrow-right [size]="16" />
+                </a>
               </div>
-            </div>
+            </article>
+          }
+        </div>
+      </section>
+
+      <section class="border-t border-line bg-panel">
+        <div class="container-page grid items-center gap-10 py-20 lg:grid-cols-[1fr_1.4fr]">
+          <div moveInView="fade-up">
+            <p class="eyebrow">Productos</p>
+            <h2 class="title-lg mt-3">Cosmética profesional</h2>
+            <p class="lead mt-4">También vendemos productos de Jorge de la Garza y Germaine de Capuccini.</p>
+            <p class="mt-3 font-semibold">Cruelty free and vegan</p>
+            <p class="mt-1 text-soft">Pregunta en nuestro centro de estética.</p>
           </div>
-        </section>
+          <ul class="grid grid-cols-2 gap-4">
+            <li moveInView="fade-up"><img src="/gc.webp" alt="Germaine de Capuccini" loading="lazy" class="aspect-square w-full rounded-2xl object-cover" /></li>
+            <li moveInView="fade-up" [moveDelay]="120"><img src="/jdlg.webp" alt="Jorge de la Garza" loading="lazy" class="aspect-square w-full rounded-2xl object-cover" /></li>
+          </ul>
+        </div>
       </section>
     </app-page-wrapper>
   `,
 })
 export class Home {
   protected readonly rows = LANDING_ROWS;
+  protected readonly whatsapp = SOCIAL.whatsapp;
 }

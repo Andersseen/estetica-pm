@@ -9,7 +9,7 @@ export const routeMeta: RouteMeta = { title: 'Tratamientos corporales · Estéti
   selector: 'app-body-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ServicePage],
-  template: `<app-service-page [blocks]="blocks" />`,
+  template: `<app-service-page [blocks]="blocks" slug="body" />`,
 })
 export default class Page {
   protected readonly blocks = BODY_PAGE;

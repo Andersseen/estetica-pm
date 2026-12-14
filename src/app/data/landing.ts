@@ -5,13 +5,11 @@ export interface LandingRow {
   route: string;
   paragraphs?: string[];
   bullets?: string[];
-  /** Los bullets de "Bronceado" usan texto más grande en la web original. */
-  bulletClass?: string;
 }
 
 export const LANDING_ROWS: LandingRow[] = [
   {
-    title: 'Tratamintos faciales',
+    title: 'Tratamientos faciales',
     img: '/img/44.webp',
     alt: 'Tratamientos faciales',
     route: '/pages/services/facial',
@@ -20,7 +18,7 @@ export const LANDING_ROWS: LandingRow[] = [
     ],
   },
   {
-    title: 'Tratamintos corporales',
+    title: 'Tratamientos corporales',
     img: '/img/body-care-still-life.webp',
     alt: 'Tratamientos corporales',
     route: '/pages/services/body',
@@ -29,7 +27,7 @@ export const LANDING_ROWS: LandingRow[] = [
     ],
   },
   {
-    title: 'DEPILACIÓN DIODO ALTA POTENCIA',
+    title: 'Depilación diodo alta potencia',
     img: '/img/13.webp',
     alt: 'Depilación láser',
     route: '/pages/services/laser',
@@ -39,14 +37,14 @@ export const LANDING_ROWS: LandingRow[] = [
     ],
   },
   {
-    title: 'BRONCEADO',
+    title: 'Bronceado',
     img: '/img/26.webp',
     alt: 'Bronceado',
     route: '/pages/services/bronceado',
-    bullets: ['- CAÑA DE AZÚCAR', '- Cabina vertical RAYOS UVA'],
+    bullets: ['Caña de azúcar', 'Cabina vertical de rayos UVA'],
   },
   {
-    title: 'PEDICURA - MANICURA',
+    title: 'Pedicura y manicura',
     img: '/img/39.webp',
     alt: 'Pedicura y manicura',
     route: '/pages/services/manicura',
@@ -60,14 +58,14 @@ export const LANDING_ROWS: LandingRow[] = [
     alt: 'Otros tratamientos',
     route: '/pages/services/other',
     bullets: [
-      '- Lifting y tinte de pestañas',
-      '- Tinte de cejas',
-      '- Depilación con hilo',
-      '- Depilación con cera',
-      '- Maquillaje',
-      '- Micropigmentación',
-      '- Microshading',
-      '- Microblanding',
+      'Lifting y tinte de pestañas',
+      'Tinte de cejas',
+      'Depilación con hilo',
+      'Depilación con cera',
+      'Maquillaje',
+      'Micropigmentación',
+      'Microshading',
+      'Microblading',
     ],
   },
 ];

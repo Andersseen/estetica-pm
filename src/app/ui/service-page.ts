@@ -1,74 +1,96 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { MoveInViewDirective } from 'angular-movement';
 import { VoltNativeButton } from '@voltui/components';
+import { LmnArrowLeftIcon } from 'lumen-icons/arrow-left';
 import { ServiceBlock } from '../data/service-page.model';
 import { SOCIAL } from '../data/links';
-import { BackgroundSvg } from './background-svg';
+import { TREATMENTS_SERVICES } from '../data/treatments';
 import { ContentSection } from './content-section';
 import { IconWhatsapp } from './icons';
 import { PageWrapper } from './page-wrapper';
 
-/** Página de servicio genérica: una lista de bloques (contenido, galería, llamada a la acción). */
+/** Página de servicio: cabecera (primer bloque) y lista de bloques. */
 @Component({
   selector: 'app-service-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageWrapper, ContentSection, BackgroundSvg, MoveInViewDirective, VoltNativeButton, IconWhatsapp],
+  imports: [RouterLink, PageWrapper, ContentSection, MoveInViewDirective, VoltNativeButton, LmnArrowLeftIcon, IconWhatsapp],
   template: `
     <app-page-wrapper>
-      <section class="h-fit shadow-lg">
-        @for (block of blocks(); track $index) {
+      @if (hero(); as h) {
+        <header class="border-b border-line bg-panel">
+          <div class="container-page grid items-center gap-8 py-10 lg:grid-cols-2 lg:gap-16 lg:py-16">
+            <div>
+              <a routerLink="/pages/treatment" class="inline-flex items-center gap-2 text-sm text-soft hover:text-ink">
+                <lmn-arrow-left [size]="16" /> Todos los tratamientos
+              </a>
+              <h1 class="title-xl mt-5">{{ service()?.name }}</h1>
+              @for (p of h.description; track $index) {
+                <p class="lead mt-4">{{ p }}</p>
+              }
+              <a voltButton size="lg" class="mt-7" [href]="whatsapp" target="_blank" rel="noreferrer">
+                <app-icon-whatsapp /> Reserva tu tratamiento
+              </a>
+            </div>
+            <img [src]="h.imgSrc" [alt]="service()?.name ?? ''" fetchpriority="high" class="aspect-[4/3] w-full rounded-2xl object-cover" />
+          </div>
+        </header>
+      }
+
+      <div class="py-6">
+        @for (block of rest(); track $index) {
           @switch (block.kind) {
             @case ('content') {
-              <app-content-section [content]="block.data" />
+              <app-content-section [content]="block.data" [flip]="$odd" />
             }
             @case ('gallery') {
-              <section class="pb-8 shadow-lg">
-                <app-background-svg [flip]="true" />
-                <div class="mx-auto max-w-screen-2xl px-4 py-8 sm:px-6 lg:px-8">
-                  <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <div class="grid grid-cols-2 gap-4 md:grid-cols-1 lg:grid-cols-2">
-                      @for (src of block.images; track src) {
-                        <img [src]="src" alt="" loading="lazy" class="h-40 w-full object-cover sm:h-56 md:h-full max-h-[560px]" />
-                      }
-                    </div>
-                    <div class="p-8 md:p-12 lg:px-16 lg:py-24" moveInView="fade-up">
-                      <div class="mx-auto max-w-xl space-y-3 text-center">
-                        @for (t of block.texts; track $index) {
-                          @switch (t.tag) {
-                            @case ('h6') { <h6 class="text-sm uppercase tracking-wide opacity-70">{{ t.text }}</h6> }
-                            @case ('h5') { <h5 class="text-lg font-bold">{{ t.text }}</h5> }
-                            @default { <p [class.md:text-xl]="block.large">{{ t.text }}</p> }
-                          }
-                        }
-                      </div>
-                    </div>
-                  </div>
+              <section class="container-page grid gap-8 py-10 lg:grid-cols-2 lg:gap-16 lg:py-14">
+                <div class="grid grid-cols-2 gap-4" moveInView="fade-up">
+                  @for (src of block.images; track src) {
+                    <img [src]="src" alt="" loading="lazy" class="aspect-[3/4] w-full rounded-2xl object-cover" />
+                  }
+                </div>
+                <div class="self-center" moveInView="fade-up">
+                  @for (t of block.texts; track $index) {
+                    @switch (t.tag) {
+                      @case ('h6') { <p class="eyebrow mb-3">{{ t.text }}</p> }
+                      @case ('h5') { <h3 class="mt-6 font-display text-2xl font-semibold">{{ t.text }}</h3> }
+                      @default { <p class="mt-2 leading-relaxed text-soft" [class.text-lg]="block.large">{{ t.text }}</p> }
+                    }
+                  }
                 </div>
               </section>
             }
             @case ('cta') {
-              <section class="overflow-hidden bg-cover bg-center bg-no-repeat shadow-lg" [style.background-image]="'url(' + block.bg + ')'">
-                <div class="bg-black/20 p-8 md:p-12 lg:px-16 lg:py-24">
-                  <div class="text-center sm:text-left">
-                    @if (block.title) {
-                      <h2 class="text-2xl font-bold sm:text-3xl md:text-5xl text-white">{{ block.title }}</h2>
-                    }
-                    <div [class]="block.spaced ? 'mt-8 md:mt-16' : 'mt-4 md:mt-8'">
-                      <a voltButton variant="outline" [href]="whatsapp" target="_blank" rel="noreferrer">
-                        <app-icon-whatsapp /> RESERVA TU TRATAMIENTO
-                      </a>
-                    </div>
+              <section class="container-page py-10">
+                <div class="relative overflow-hidden rounded-3xl bg-cover bg-center" [style.background-image]="'url(' + block.bg + ')'">
+                  <div class="flex min-h-72 flex-col items-start justify-end gap-5 bg-gradient-to-t from-black/80 via-black/40 to-black/10 p-8 md:p-12">
+                    <h2 class="title-lg max-w-2xl text-white">{{ block.title || 'Reserva tu próxima cita' }}</h2>
+                    <a voltButton size="lg" class="!bg-white !text-neutral-900" [href]="whatsapp" target="_blank" rel="noreferrer">
+                      <app-icon-whatsapp /> Reserva tu tratamiento
+                    </a>
                   </div>
                 </div>
               </section>
             }
           }
         }
-      </section>
+      </div>
     </app-page-wrapper>
   `,
 })
 export class ServicePage {
   readonly blocks = input.required<ServiceBlock[]>();
+  /** Identificador de la ruta, p. ej. "facial". */
+  readonly slug = input.required<string>();
   protected readonly whatsapp = SOCIAL.whatsapp;
+
+  protected readonly service = computed(() =>
+    TREATMENTS_SERVICES.find((t) => t.route.endsWith('/' + this.slug())),
+  );
+  protected readonly hero = computed(() => {
+    const first = this.blocks()[0];
+    return first?.kind === 'content' ? first.data : undefined;
+  });
+  protected readonly rest = computed(() => this.blocks().slice(this.hero() ? 1 : 0));
 }

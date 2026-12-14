@@ -16,6 +16,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(),
     provideClientHydration(withEventReplay()),
     provideMovement({ duration: '500ms' }),
-    provideVoltTheme({ color: 'volt', style: 'sharp', dark: true }),
+    // Sin `dark`: el modo lo decide el script de index.html (preferencia guardada).
+    provideVoltTheme({ color: 'volt', style: 'sharp' }),
   ],
 };

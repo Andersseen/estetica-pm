@@ -9,7 +9,7 @@ export const routeMeta: RouteMeta = { title: 'Depilación láser · Estética Pa
   selector: 'app-laser-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ServicePage],
-  template: `<app-service-page [blocks]="blocks" />`,
+  template: `<app-service-page [blocks]="blocks" slug="laser" />`,
 })
 export default class Page {
   protected readonly blocks = LASER_PAGE;

@@ -1,26 +1,25 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouteMeta } from '@analogjs/router';
-import { MoveInViewDirective } from 'angular-movement';
-import { TREATMENTS_SERVICES } from '../../data/treatments';
 import { PageWrapper } from '../../ui/page-wrapper';
-import { TiltCard } from '../../ui/tilt-card';
+import { TreatmentGrid } from '../../ui/treatment-grid';
 
 export const routeMeta: RouteMeta = { title: 'Tratamientos y servicios · Estética Paloma Molero' };
 
 @Component({
   selector: 'app-treatment-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageWrapper, TiltCard, MoveInViewDirective],
+  imports: [PageWrapper, TreatmentGrid],
   template: `
     <app-page-wrapper>
-      <div class="grid min-h-screen w-full grid-cols-1 place-content-center place-items-center gap-8 px-4 py-12 shadow-lg sm:grid-cols-2 lg:grid-cols-3">
-        @for (t of treatments; track t.id) {
-          <div moveInView="fade-up"><app-tilt-card [treatment]="t" /></div>
-        }
+      <div class="container-page py-14 lg:py-20">
+        <header class="mx-auto mb-12 max-w-2xl text-center">
+          <p class="eyebrow">Carta de servicios</p>
+          <h1 class="title-xl mt-3">Tratamientos y servicios</h1>
+          <p class="lead mt-4">Nos adaptamos a las necesidades de cada cliente. Elige un tratamiento para ver los detalles.</p>
+        </header>
+        <app-treatment-grid />
       </div>
     </app-page-wrapper>
   `,
 })
-export default class TreatmentPage {
-  protected readonly treatments = TREATMENTS_SERVICES;
-}
+export default class TreatmentPage {}

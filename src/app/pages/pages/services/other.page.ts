@@ -9,7 +9,7 @@ export const routeMeta: RouteMeta = { title: 'Otros servicios · Estética Palom
   selector: 'app-other-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ServicePage],
-  template: `<app-service-page [blocks]="blocks" />`,
+  template: `<app-service-page [blocks]="blocks" slug="other" />`,
 })
 export default class Page {
   protected readonly blocks = OTHER_PAGE;

@@ -3,6 +3,7 @@ export type TreatmentService = {
   name: string;
   img: string;
   route: string;
+  summary: string;
 };
 
 export const TREATMENTS_SERVICES: TreatmentService[] = [
@@ -11,35 +12,41 @@ export const TREATMENTS_SERVICES: TreatmentService[] = [
     name: 'Tratamientos Faciales',
     img: '/1.webp',
     route: '/pages/services/facial',
+    summary: 'Higiene, oxigenoterapia, radiofrecuencia y peelings para cuidar tu piel.',
   },
   {
     id: 2,
     name: 'Tratamientos Corporales',
     img: '/2.webp',
     route: '/pages/services/body',
+    summary: 'Radiofrecuencia, presoterapia, maderoterapia y drenaje linfático.',
   },
   {
     id: 3,
-    name: 'Depilación Laser',
+    name: 'Depilación Láser',
     img: '/3.webp',
     route: '/pages/services/laser',
+    summary: 'Láser diodo de alta potencia: más eficaz y más rápido.',
   },
   {
     id: 4,
     name: 'Bronceado',
     img: '/7.webp',
     route: '/pages/services/bronceado',
+    summary: 'Bronceado con caña de azúcar y cabina vertical de rayos UVA.',
   },
   {
     id: 5,
     name: 'Pedicura - Manicura',
     img: '/4.webp',
     route: '/pages/services/manicura',
+    summary: 'Manicura, pedicura y esmaltado permanente.',
   },
   {
     id: 6,
     name: 'Otros Servicios',
     img: '/5.webp',
     route: '/pages/services/other',
+    summary: 'Cejas, pestañas, maquillaje, micropigmentación y depilación.',
   },
 ];

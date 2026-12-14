@@ -9,7 +9,7 @@ export const routeMeta: RouteMeta = { title: 'Tratamientos faciales · Estética
   selector: 'app-facial-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ServicePage],
-  template: `<app-service-page [blocks]="blocks" />`,
+  template: `<app-service-page [blocks]="blocks" slug="facial" />`,
 })
 export default class Page {
   protected readonly blocks = FACIAL_PAGE;

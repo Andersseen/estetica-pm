@@ -1,16 +1,9 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouteMeta } from '@analogjs/router';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
-import { inject } from '@angular/core';
-import {
-  VoltNativeButton,
-  VoltPopoverContent,
-  VoltPopoverTrigger,
-  VoltSeparator,
-} from '@voltui/components';
-import { LmnMagnifyingGlassIcon } from 'lumen-icons/magnifying-glass';
-import { SOCIAL } from '../../data/links';
-import { IconFacebook, IconInstagram } from '../../ui/icons';
+import { RouteMeta } from '@analogjs/router';
+import { VoltCard, VoltCardContent, VoltNativeButton, VoltSeparator } from '@voltui/components';
+import { CONTACT, SOCIAL } from '../../data/links';
+import { IconWhatsapp } from '../../ui/icons';
 import { PageWrapper } from '../../ui/page-wrapper';
 
 export const routeMeta: RouteMeta = { title: 'Contacto · Estética Paloma Molero' };
@@ -21,46 +14,49 @@ const MAP_URL =
 @Component({
   selector: 'app-contact-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageWrapper, VoltNativeButton, VoltPopoverTrigger, VoltPopoverContent, VoltSeparator, LmnMagnifyingGlassIcon, IconFacebook, IconInstagram],
+  imports: [PageWrapper, VoltCard, VoltCardContent, VoltNativeButton, VoltSeparator, IconWhatsapp],
   template: `
     <app-page-wrapper>
-      <section class="relative flex min-h-screen w-full justify-end shadow-lg">
-        <div class="absolute inset-0">
-          <iframe width="100%" height="100%" title="Mapa" loading="lazy" [src]="mapUrl"></iframe>
+      <div class="container-page py-14 lg:py-20">
+        <header class="mb-10">
+          <p class="eyebrow">Contacto</p>
+          <h1 class="title-xl mt-3">Ven a vernos</h1>
+        </header>
+        <div class="grid gap-5 lg:grid-cols-[1fr_1.6fr]">
+          <volt-card class="block">
+            <volt-card-content class="space-y-5 p-6">
+              <div>
+                <p class="eyebrow mb-2">Dirección</p>
+                <p class="text-lg">{{ contact.address }}</p>
+              </div>
+              <volt-separator />
+              <div>
+                <p class="eyebrow mb-2">Teléfono y email</p>
+                <p><a class="hover:underline" [href]="contact.phoneHref">{{ contact.phone }}</a></p>
+                <p>WhatsApp {{ contact.whatsapp }}</p>
+                <p><a class="break-all hover:underline" [href]="'mailto:' + contact.email">{{ contact.email }}</a></p>
+              </div>
+              <volt-separator />
+              <div>
+                <p class="eyebrow mb-2">Horario</p>
+                @for (h of contact.hours; track h.days) {
+                  <p class="flex justify-between gap-4"><span class="text-soft">{{ h.days }}</span><span>{{ h.time }}</span></p>
+                }
+                <p class="mt-3 text-sm text-soft">{{ contact.extra }}</p>
+              </div>
+              <a voltButton size="lg" class="w-full justify-center" [href]="whatsapp" target="_blank" rel="noreferrer">
+                <app-icon-whatsapp /> Escríbenos por WhatsApp
+              </a>
+            </volt-card-content>
+          </volt-card>
+          <iframe class="h-full min-h-96 w-full rounded-2xl border border-line" title="Mapa del centro" loading="lazy" [src]="mapUrl"></iframe>
         </div>
-        <div class="relative p-8">
-          <button voltButton size="lg" [voltPopover]="card" placement="bottom">
-            <lmn-magnifying-glass [size]="20" /> Contactos
-          </button>
-        </div>
-      </section>
-
-      <ng-template #card>
-        <volt-popover-content class="w-[min(400px,90vw)]">
-          <div class="flex flex-col gap-1 p-2">
-            <p>C/ AMOR DE DIOS 9. MADRID</p>
-            <p class="text-sm">WhatsApp: 696 79 74 83</p>
-            <p>TEL: 914 294 686</p>
-            <p class="text-sm">esteticapaloma.molero&#64;gmail.com</p>
-          </div>
-          <volt-separator />
-          <div class="flex flex-col gap-1 p-2">
-            <p>HORARIO</p>
-            <p class="text-sm">DE LUNES A VIERNES DE 10:00 A 20:00 H.</p>
-            <p>SÁBADOS DE 10:00 A 14:00 H.</p>
-            <p class="text-sm">Servicio a domicilio consultar precios</p>
-          </div>
-          <volt-separator />
-          <div class="flex justify-evenly p-2">
-            <a [href]="social.facebook" target="_blank" rel="noreferrer" aria-label="Facebook"><app-icon-facebook /></a>
-            <a [href]="social.instagram" target="_blank" rel="noreferrer" aria-label="Instagram"><app-icon-instagram /></a>
-          </div>
-        </volt-popover-content>
-      </ng-template>
+      </div>
     </app-page-wrapper>
   `,
 })
 export default class ContactPage {
-  protected readonly social = SOCIAL;
+  protected readonly contact = CONTACT;
+  protected readonly whatsapp = SOCIAL.whatsapp;
   protected readonly mapUrl = inject(DomSanitizer).bypassSecurityTrustResourceUrl(MAP_URL);
 }

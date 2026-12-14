@@ -1,52 +1,57 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouteMeta } from '@analogjs/router';
-import { MoveAnimateDirective } from 'angular-movement';
-import { VoltCard, VoltCardContent, VoltCardHeader, VoltSeparator } from '@voltui/components';
-import { LmnCheckIcon } from 'lumen-icons/check';
+import { VoltCard, VoltCardContent, VoltCardHeader } from '@voltui/components';
 import { TREATMENT_PRICES } from '../../data/treatment-prices';
 import { PageWrapper } from '../../ui/page-wrapper';
 
 export const routeMeta: RouteMeta = { title: 'Precios · Estética Paloma Molero' };
 
+/** Las líneas "· · ·" de los datos son variantes del concepto anterior. */
+const isSubItem = (name: string) => name.trimStart().startsWith('·');
+const cleanName = (name: string) => name.replace(/^[\s·]+/, '');
+
 @Component({
   selector: 'app-price-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageWrapper, MoveAnimateDirective, VoltCard, VoltCardHeader, VoltCardContent, VoltSeparator, LmnCheckIcon],
+  imports: [PageWrapper, VoltCard, VoltCardHeader, VoltCardContent],
   template: `
     <app-page-wrapper>
-      <section class="min-h-screen w-full p-2 shadow-lg md:p-8">
-        <div class="mt-6 grid grid-cols-12 grid-rows-2 gap-4 px-0 md:px-8">
-          @for (item of prices; track item.id; let i = $index) {
-            <div
-              class="col-span-12 md:col-span-6 lg:col-span-4"
-              [class]="item.doubleRow ? 'row-span-1' : 'row-span-2'"
-              move="fade-up"
-              [moveDelay]="i * 100"
-            >
-              <volt-card class="bg-transparent">
-                <volt-card-header class="flex-row items-center gap-3">
-                  <lmn-check [size]="20" />
-                  <h5 class="text-base">{{ item.name }}</h5>
-                </volt-card-header>
-                <volt-separator />
-                <volt-card-content>
-                  <ul>
-                    @for (t of item.treatments; track $index) {
-                      <li class="flex justify-between gap-2 rounded px-2 py-1.5 text-xs hover:bg-main-400/20">
-                        <span>{{ t.name }}</span>
-                        <span class="whitespace-nowrap">{{ t.price }}</span>
-                      </li>
-                    }
-                  </ul>
-                </volt-card-content>
-              </volt-card>
-            </div>
+      <div class="container-page py-14 lg:py-20">
+        <header class="mx-auto mb-12 max-w-2xl text-center">
+          <p class="eyebrow">Tarifas</p>
+          <h1 class="title-xl mt-3">Precios</h1>
+        </header>
+        <div class="gap-5 md:columns-2 lg:columns-3">
+          @for (section of prices; track section.id) {
+            <volt-card class="mb-5 block break-inside-avoid">
+              <volt-card-header class="pb-2">
+                <h2 class="text-2xl font-semibold capitalize">{{ section.name.toLowerCase() }}</h2>
+              </volt-card-header>
+              <volt-card-content>
+                <ul>
+                  @for (t of section.treatments; track $index) {
+                    <li class="flex items-baseline gap-2 py-1.5 text-sm" [class.pl-4]="t.sub" [class.text-soft]="t.sub">
+                      <span>{{ t.label }}</span>
+                      <span class="min-w-4 flex-1 border-b border-dotted border-line"></span>
+                      <span class="whitespace-nowrap font-medium tabular-nums">{{ t.price }}</span>
+                    </li>
+                  }
+                </ul>
+              </volt-card-content>
+            </volt-card>
           }
         </div>
-      </section>
+      </div>
     </app-page-wrapper>
   `,
 })
 export default class PricePage {
-  protected readonly prices = TREATMENT_PRICES;
+  protected readonly prices = TREATMENT_PRICES.map((section) => ({
+    ...section,
+    treatments: section.treatments.map((t) => ({
+      price: t.price,
+      sub: isSubItem(t.name),
+      label: cleanName(t.name),
+    })),
+  }));
 }

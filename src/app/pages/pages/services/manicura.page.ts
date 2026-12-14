@@ -9,7 +9,7 @@ export const routeMeta: RouteMeta = { title: 'Pedicura y manicura · Estética P
   selector: 'app-manicura-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ServicePage],
-  template: `<app-service-page [blocks]="blocks" />`,
+  template: `<app-service-page [blocks]="blocks" slug="manicura" />`,
 })
 export default class Page {
   protected readonly blocks = MANICURA_PAGE;

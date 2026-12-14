@@ -1,92 +1,66 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  afterNextRender,
-  input,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { NavigationLink, SOCIAL } from '../data/links';
-import { IconFacebook, IconInstagram } from './icons';
+import { VoltNativeButton } from '@voltui/components';
+import { CONTACT, NavigationLink, SOCIAL } from '../data/links';
+import { IconFacebook, IconInstagram, IconWhatsapp } from './icons';
 
-/** Footer "de cortina": fijo al fondo y revelado cuando el espaciador entra en pantalla. */
 @Component({
   selector: 'app-footer',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, IconFacebook, IconInstagram],
+  imports: [RouterLink, VoltNativeButton, IconFacebook, IconInstagram, IconWhatsapp],
   template: `
-    <div #spacer class="bg-transparent" [style.height.px]="height()"></div>
-
-    <footer #footer class="fixed bottom-0 left-0 w-full p-4 text-center text-main-900 dark:text-main-100">
-      <div
-        class="mx-auto max-w-screen-xl transition-all duration-1000 ease-in-out"
-        [class.opacity-0]="!visible()"
-        [class.translate-y-full]="!visible()"
-      >
-        <div class="md:flex md:justify-between">
-          <div class="mb-6 md:mb-0">
-            <a routerLink="/" class="flex items-center">
-              <span class="self-center text-2xl font-semibold whitespace-nowrap">Estetica Paloma Molero</span>
-            </a>
-          </div>
-          <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 sm:gap-6">
-            <div>
-              <h2 class="mb-6 text-sm font-semibold uppercase">Recursos</h2>
-              <ul>
-                @for (l of navLinks(); track l.route) {
-                  <li class="mb-2"><a [routerLink]="l.route" class="text-xs hover:underline">{{ l.label }}</a></li>
-                }
-              </ul>
-            </div>
-            <div>
-              <h2 class="mb-6 text-sm font-semibold uppercase">Síguenos en</h2>
-              <ul class="text-main-600 dark:text-main-400">
-                <li class="mb-4"><a [href]="social.facebook" target="_blank" rel="noreferrer" class="hover:underline">Facebook</a></li>
-                <li><a [href]="social.instagram" target="_blank" rel="noreferrer" class="hover:underline">Instagram</a></li>
-              </ul>
-            </div>
-            <div>
-              <h2 class="mb-6 text-sm font-semibold uppercase">Legal</h2>
-              <ul class="text-main-600 dark:text-main-400">
-                <li class="mb-4"><a href="#" class="hover:underline">Privacy Policy</a></li>
-                <li><a href="#" class="hover:underline">Terms &amp; Conditions</a></li>
-              </ul>
-            </div>
-          </div>
+    <section class="border-t border-line bg-panel">
+      <div class="container-page flex flex-col items-center gap-5 py-16 text-center">
+        <p class="eyebrow">Te esperamos</p>
+        <h2 class="title-lg max-w-xl">Reserva tu cita en el Barrio de las Letras</h2>
+        <div class="flex flex-wrap justify-center gap-3">
+          <a voltButton size="lg" [href]="social.whatsapp" target="_blank" rel="noreferrer">
+            <app-icon-whatsapp /> WhatsApp {{ contact.whatsapp }}
+          </a>
+          <a voltButton size="lg" variant="outline" [href]="contact.phoneHref">Llamar {{ contact.phone }}</a>
         </div>
-        <hr class="my-6 border-main-200 dark:border-main-700 sm:mx-auto lg:my-8" />
-        <div class="sm:flex sm:items-center sm:justify-between">
-          <span class="text-sm text-main-500 dark:text-main-400">Copyright © {{ year }}</span>
-          <div class="mt-4 flex space-x-6 sm:mt-0 sm:justify-center">
-            <a [href]="social.facebook" target="_blank" rel="noreferrer" aria-label="Facebook" class="text-main-500 hover:text-main-900 dark:hover:text-white"><app-icon-facebook /></a>
-            <a [href]="social.instagram" target="_blank" rel="noreferrer" aria-label="Instagram" class="text-main-500 hover:text-main-900 dark:hover:text-white"><app-icon-instagram /></a>
+      </div>
+    </section>
+
+    <footer class="border-t border-line">
+      <div class="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <p class="font-display text-2xl font-semibold">Paloma Molero</p>
+          <p class="mt-2 text-sm text-soft">Centro de estética avanzada desde 1988.</p>
+          <p class="mt-4 text-sm">{{ contact.address }}</p>
+          <a class="break-all text-sm text-soft hover:text-ink" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+        </div>
+        <div>
+          <p class="eyebrow mb-4">Horario</p>
+          <dl class="space-y-2 text-sm">
+            @for (h of contact.hours; track h.days) {
+              <div><dt class="text-soft">{{ h.days }}</dt><dd>{{ h.time }} h</dd></div>
+            }
+          </dl>
+        </div>
+        <nav aria-label="Pie de página">
+          <p class="eyebrow mb-4">Explora</p>
+          <ul class="space-y-2 text-sm">
+            @for (l of navLinks(); track l.route) {
+              <li><a [routerLink]="l.route" class="text-soft hover:text-ink">{{ l.label }}</a></li>
+            }
+          </ul>
+        </nav>
+        <div>
+          <p class="eyebrow mb-4">Síguenos</p>
+          <div class="flex gap-4 text-lg">
+            <a [href]="social.instagram" target="_blank" rel="noreferrer" aria-label="Instagram" class="hover:text-accent-ink"><app-icon-instagram /></a>
+            <a [href]="social.facebook" target="_blank" rel="noreferrer" aria-label="Facebook" class="hover:text-accent-ink"><app-icon-facebook /></a>
           </div>
         </div>
       </div>
+      <p class="container-page border-t border-line py-6 pr-24 text-xs text-soft">Estética Paloma Molero © {{ year }}</p>
     </footer>
   `,
 })
 export class Footer {
   readonly navLinks = input.required<NavigationLink[]>();
   protected readonly social = SOCIAL;
+  protected readonly contact = CONTACT;
   protected readonly year = new Date().getFullYear();
-  protected readonly height = signal(0);
-  protected readonly visible = signal(false);
-
-  private readonly spacer = viewChild.required<ElementRef<HTMLElement>>('spacer');
-  private readonly footer = viewChild.required<ElementRef<HTMLElement>>('footer');
-
-  constructor() {
-    afterNextRender(() => {
-      const el = this.footer().nativeElement;
-      const measure = () => this.height.set(el.offsetHeight);
-      measure();
-      new ResizeObserver(measure).observe(el);
-      new IntersectionObserver(([e]) => this.visible.set(e.isIntersecting)).observe(
-        this.spacer().nativeElement,
-      );
-    });
-  }
 }

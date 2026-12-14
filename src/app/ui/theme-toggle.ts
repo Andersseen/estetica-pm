@@ -10,13 +10,13 @@ import { ThemeService } from './theme.service';
   imports: [VoltSwitch, LmnMoonIcon, LmnSunIcon],
   template: `
     <span class="inline-flex items-center gap-2">
-      <lmn-moon [size]="16" />
+      <lmn-moon [size]="16" class="hidden sm:inline-flex" />
       <volt-switch
         ariaLabel="Cambiar entre tema claro y oscuro"
         [checked]="!theme.dark()"
         (checkedChange)="theme.setDark(!$event)"
       />
-      <lmn-sun [size]="16" />
+      <lmn-sun [size]="16" class="hidden sm:inline-flex" />
     </span>
   `,
 })

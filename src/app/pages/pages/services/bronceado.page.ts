@@ -9,7 +9,7 @@ export const routeMeta: RouteMeta = { title: 'Bronceado · Estética Paloma Mole
   selector: 'app-bronceado-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ServicePage],
-  template: `<app-service-page [blocks]="blocks" />`,
+  template: `<app-service-page [blocks]="blocks" slug="bronceado" />`,
 })
 export default class Page {
   protected readonly blocks = BRONCEADO_PAGE;
