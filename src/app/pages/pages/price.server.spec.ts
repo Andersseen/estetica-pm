@@ -10,7 +10,7 @@ const runtimeReturning = (docs: unknown[]) =>
 
 describe('price page load', () => {
   it('shows what the CMS holds', async () => {
-    const docs = [{ titulo: 'Prueba', orden: 1, tratamientos: [] }];
+    const docs = [{ title: 'Test', position: 1, treatments: [] }];
     runtimeReturning(docs);
 
     await expect(run()).resolves.toEqual({ sections: docs, failed: false });

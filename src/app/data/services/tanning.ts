@@ -1,6 +1,6 @@
 import type { ContentSectionData } from '../content-section.model';
 
-export const BRONCEADO_SECTIONS: ContentSectionData[] = [
+export const TANNING_SECTIONS: ContentSectionData[] = [
   {
     backgroundFlip: false,
     imgSrc: '/img/26.webp',

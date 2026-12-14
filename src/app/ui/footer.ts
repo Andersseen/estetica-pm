@@ -8,11 +8,11 @@ import { IconFacebook, IconInstagram, IconWhatsapp } from './icons';
 @Component({
   selector: 'app-footer',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  // Sin caja propia: así el footer puede quedarse fijo respecto a toda la página.
+  // No box of its own, so the footer can stick relative to the whole page.
   host: { class: 'contents' },
   imports: [RouterLink, MoveInViewDirective, VoltNativeButton, IconFacebook, IconInstagram, IconWhatsapp],
   template: `
-    <!-- Borde inferior de la "cortina": se levanta y descubre el footer. -->
+    <!-- Bottom edge of the "curtain": it lifts and reveals the footer. -->
     <section class="curtain-edge border-t border-line bg-canvas">
       <div class="container-page flex flex-col items-center gap-5 py-16 text-center" moveInView="fade-up">
         <p class="eyebrow">Te esperamos</p>
@@ -70,7 +70,7 @@ export class Footer {
   protected readonly contact = CONTACT;
   protected readonly year = new Date().getFullYear();
 
-  /** Con teclado, un enlace tapado por la cortina no se vería: se baja hasta el final. */
+  /** A link covered by the curtain would be invisible to keyboard users: scroll to the end. */
   protected reveal(event: FocusEvent): void {
     if ((event.target as Element).matches(':focus-visible')) {
       window.scrollTo({ top: document.documentElement.scrollHeight });

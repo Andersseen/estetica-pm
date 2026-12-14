@@ -5,11 +5,11 @@ import { defaultPriceSections, type PriceSection } from '../../data/price-list';
 export const load = async ({ event }: PageServerLoad) => {
   try {
     const runtime = await getRuntime(event);
-    const { docs } = await runtime.find({ collection: 'tarifas', sort: 'orden', limit: 100 });
+    const { docs } = await runtime.find({ collection: 'prices', sort: 'position', limit: 100 });
     const sections = docs.length ? (docs as unknown as PriceSection[]) : defaultPriceSections();
     return { sections, failed: false };
   } catch (error) {
-    // Mejor no mostrar precios que mostrar unos antiguos.
+    // Better to show no prices than outdated ones.
     console.error('Could not load prices', error);
     return { sections: [] as PriceSection[], failed: true };
   }

@@ -113,7 +113,7 @@ const TREATMENTS_ROUTE = '/pages/treatment';
         <nav class="overflow-y-auto p-5" aria-label="Móvil">
           <ul>
             @for (item of links(); track item.route) {
-              <!-- Los enlaces entran uno tras otro mientras el panel termina de llegar. -->
+              <!-- Links come in one after another while the panel finishes arriving. -->
               <li class="border-b border-line last:border-0" move="fade-left" [moveDuration]="500" [moveDelay]="120 + $index * 60">
                 <a [routerLink]="item.route" (click)="close()" class="block py-3 font-display text-2xl">{{ item.label }}</a>
                 @if (item.route === treatmentsRoute) {

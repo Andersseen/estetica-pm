@@ -5,16 +5,16 @@ describe('defaultPriceSections', () => {
   const sections = defaultPriceSections();
 
   it('keeps every section and treatment, in order', () => {
-    expect(sections.map((s) => s.tratamientos.length)).toEqual(
+    expect(sections.map((s) => s.treatments.length)).toEqual(
       TREATMENT_PRICES.map((s) => s.treatments.length),
     );
-    expect(sections.map((s) => s.orden)).toEqual(sections.map((_, i) => i + 1));
+    expect(sections.map((s) => s.position)).toEqual(sections.map((_, i) => i + 1));
   });
 
-  it('turns the "· · ·" prefix into the variante flag', () => {
-    const rows = sections.flatMap((s) => s.tratamientos);
+  it('turns the "· · ·" prefix into the variant flag', () => {
+    const rows = sections.flatMap((s) => s.treatments);
 
-    expect(rows.some((r) => r.variante)).toBe(true);
-    expect(rows.some((r) => r.nombre.startsWith('·'))).toBe(false);
+    expect(rows.some((r) => r.variant)).toBe(true);
+    expect(rows.some((r) => r.name.startsWith('·'))).toBe(false);
   });
 });

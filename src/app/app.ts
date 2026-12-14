@@ -32,7 +32,7 @@ export class App {
   private readonly router = inject(Router);
 
   protected readonly links = LINKS;
-  /** El panel trae su propia cabecera y navegación. */
+  /** The admin panel has its own header and navigation. */
   protected readonly isAdmin = toSignal(
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),

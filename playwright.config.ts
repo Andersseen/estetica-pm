@@ -4,15 +4,15 @@ const PORT = 8799;
 const CI = !!process.env['CI'];
 
 /**
- * Las pruebas corren contra el build real en `wrangler dev`: mismo Worker y una D1 local vacía.
- * Antes hay que ejecutar `pnpm build`.
+ * Tests run against the real build under `wrangler dev`: same Worker, empty local D1.
+ * Run `pnpm build` first.
  */
 export default defineConfig({
   testDir: './e2e',
   testMatch: '**/*.e2e.ts',
   forbidOnly: CI,
   retries: CI ? 1 : 0,
-  // Todas comparten la misma base de datos.
+  // All tests share one database.
   workers: 1,
   reporter: CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL: `http://localhost:${PORT}`, trace: 'retain-on-failure' },

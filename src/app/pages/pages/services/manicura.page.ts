@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouteMeta } from '@analogjs/router';
 import { ServicePage } from '../../../ui/service-page';
-import { MANICURA_PAGE } from '../../../data/services';
+import { MANICURE_PAGE } from '../../../data/services';
 
 export const routeMeta: RouteMeta = { title: 'Pedicura y manicura · Estética Paloma Molero' };
 
@@ -12,5 +12,5 @@ export const routeMeta: RouteMeta = { title: 'Pedicura y manicura · Estética P
   template: `<app-service-page [blocks]="blocks" slug="manicura" />`,
 })
 export default class Page {
-  protected readonly blocks = MANICURA_PAGE;
+  protected readonly blocks = MANICURE_PAGE;
 }

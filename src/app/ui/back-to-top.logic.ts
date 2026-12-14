@@ -1,6 +1,6 @@
 /**
- * El botón aparece al bajar, una vez pasada la primera pantalla, y se va en cuanto se sube.
- * Sin movimiento vertical se queda como estaba.
+ * The button shows while scrolling down past the first screen and hides as soon as you scroll up.
+ * Without vertical movement it stays as it was.
  */
 export function showBackToTop(
   scrollY: number,

@@ -4,7 +4,7 @@ import { VoltNativeButton } from '@voltui/components';
 import { SOCIAL } from '../data/links';
 import { IconWhatsapp } from './icons';
 
-/** Botón flotante de reserva por WhatsApp. */
+/** Floating WhatsApp booking button. */
 @Component({
   selector: 'app-whatsapp-fab',
   changeDetection: ChangeDetectionStrategy.OnPush,

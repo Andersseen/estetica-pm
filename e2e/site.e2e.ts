@@ -23,7 +23,7 @@ function collectErrors(page: Page): string[] {
   return errors;
 }
 
-// El mapa es de un tercero: las pruebas no dependen de que responda.
+// The map is third party: tests must not depend on it answering.
 test.beforeEach(({ page }) => page.route('https://www.google.com/maps/**', (route) => route.fulfill({ body: '' })));
 
 for (const path of PAGES) {

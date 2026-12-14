@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 
-# En un PR, un push nuevo cancela la ejecución anterior. En main nunca se corta un despliegue.
+# A new push to a PR cancels the previous run. Deployments on main are never cut short.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -19,7 +19,7 @@ env:
 
 jobs:
   checks:
-    name: Lint, tipos y tests unitarios
+    name: Lint, type check and unit tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -37,7 +37,7 @@ jobs:
       - run: pnpm test:ci
 
   e2e:
-    name: Build y tests end-to-end
+    name: Build and end-to-end tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -59,7 +59,7 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
-      # Se despliega exactamente el build que ha pasado las pruebas.
+      # Deploy exactly the build that passed the tests.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: build
@@ -67,9 +67,9 @@ jobs:
           retention-days: 1
 
   preview:
-    name: Desplegar en preproducción
+    name: Deploy preview
     needs: [checks, e2e]
-    # Los PR de forks y de Dependabot no reciben secretos.
+    # Fork and Dependabot PRs receive no secrets.
     if: >-
       github.event_name == 'pull_request' &&
       vars.CLOUDFLARE_DEPLOY == 'true' &&
@@ -94,7 +94,7 @@ jobs:
         with:
           name: build
           path: dist/analog/
-      - name: Subir la versión del PR
+      - name: Upload the PR version
         id: deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -104,14 +104,14 @@ jobs:
           pnpm exec wrangler versions upload --env preview --preview-alias "pr-$PR" | tee deploy.log
           url=$(grep -oE "https://pr-$PR-[a-z0-9.-]+\.workers\.dev" deploy.log | head -n 1)
           echo "url=$url" >> "$GITHUB_OUTPUT"
-          echo "Preproducción: $url" >> "$GITHUB_STEP_SUMMARY"
-      - name: Comprobar que responde
+          echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"
+      - name: Smoke test
         env:
           URL: ${{ steps.deploy.outputs.url }}
         run: ./.github/scripts/smoke-test.sh "$URL"
 
   production:
-    name: Desplegar en producción
+    name: Deploy production
     needs: [checks, e2e]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CLOUDFLARE_DEPLOY == 'true'
     runs-on: ubuntu-latest
@@ -133,18 +133,18 @@ jobs:
         with:
           name: build
           path: dist/analog/
-      - name: Desplegar
+      - name: Deploy
         id: deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          # Con dominio propio, define la variable PRODUCTION_URL en el entorno `production`.
+          # With a custom domain, set the PRODUCTION_URL variable in the `production` environment.
           PRODUCTION_URL: ${{ vars.PRODUCTION_URL }}
         run: |
           pnpm exec wrangler deploy --env="" | tee deploy.log
           url=${PRODUCTION_URL:-$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -n 1)}
           echo "url=$url" >> "$GITHUB_OUTPUT"
-      - name: Comprobar que responde
+      - name: Smoke test
         env:
           URL: ${{ steps.deploy.outputs.url }}
         run: ./.github/scripts/smoke-test.sh "$URL"

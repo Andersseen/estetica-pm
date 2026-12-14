@@ -16,7 +16,7 @@ const PALETTES = {
   light: { deep: '#e5d5c0', mid: '#d2b08c', shine: '#fffdf9' },
 };
 
-/** El efecto es difuso: con la mitad de resolución no se nota y cuesta cuatro veces menos. */
+/** The effect is blurry: at half resolution nobody notices and it costs four times less. */
 const RENDER_SCALE = 0.5;
 
 const rgb = (hex: string): Rgb => {
@@ -24,7 +24,7 @@ const rgb = (hex: string): Rgb => {
   return [(value >> 16) / 255, ((value >> 8) & 255) / 255, (value & 255) / 255];
 };
 
-/** Fondo animado del hero en WebGL, sin librerías. Sin WebGL queda el degradado de CSS. */
+/** Animated WebGL hero background, no libraries. Without WebGL the CSS gradient remains. */
 @Component({
   selector: 'app-hero-silk',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -86,7 +86,7 @@ function start(host: HTMLElement, canvas: HTMLCanvasElement): (() => void) | und
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
   gl.useProgram(program);
 
-  // Un único triángulo que cubre toda la pantalla.
+  // A single triangle covering the whole screen.
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const position = gl.getAttribLocation(program, 'position');
@@ -127,7 +127,7 @@ function start(host: HTMLElement, canvas: HTMLCanvasElement): (() => void) | und
 
   const tick = (now: number) => {
     frame = requestAnimationFrame(tick);
-    // En pantallas de 120 Hz basta con la mitad de fotogramas.
+    // On 120 Hz screens half the frames are enough.
     if (now - last < 15) return;
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
@@ -138,7 +138,7 @@ function start(host: HTMLElement, canvas: HTMLCanvasElement): (() => void) | und
     pointer.x += dx;
     pointer.y += dy;
 
-    // El puntero apenas se nota: la inercia sube y se apaga despacio.
+    // The pointer is barely noticeable: the inertia builds up and dies down slowly.
     const speed = Math.min(Math.hypot(dx, dy) / dt, 0.8);
     energy += (speed - energy) * (1 - Math.exp(-dt / (speed > energy ? 0.9 : 2)));
     const drag = 1 - Math.exp(-dt / 1);
@@ -192,7 +192,7 @@ function start(host: HTMLElement, canvas: HTMLCanvasElement): (() => void) | und
     target.x = (event.clientX - box.left) / box.height;
     target.y = (box.bottom - event.clientY) / box.height;
     if (!inside) {
-      // Al entrar no hay salto desde la posición anterior.
+      // No jump from the previous position when the pointer enters.
       inside = true;
       Object.assign(pointer, target);
     }

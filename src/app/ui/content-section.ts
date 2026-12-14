@@ -25,11 +25,11 @@ import { ContentSectionData } from '../data/content-section.model';
 })
 export class ContentSection {
   readonly content = input.required<ContentSectionData>();
-  /** Coloca la imagen a la derecha en escritorio. */
+  /** Puts the image on the right on desktop. */
   readonly flip = input(false);
 
   protected title() {
-    // Los títulos heredados mezclan mayúsculas y acaban en " :"; se normalizan, respetando siglas.
+    // Legacy titles mix capitals and end in " :"; normalise them, keeping acronyms.
     const clean = this.content()
       .title.replace(/\s*:\s*$/, '')
       .replace(/\p{Lu}{4,}/gu, (word) => word.toLowerCase());

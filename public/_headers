@@ -1,13 +1,13 @@
-# Solo afectan a los ficheros estáticos; lo que genera el Worker no pasa por aquí.
+# Applies to static files only; Worker responses do not go through here.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
 
-# Nombres con hash: nunca cambian de contenido.
+# Hashed file names: their content never changes.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Que los buscadores solo indexen el dominio propio, no las direcciones de workers.dev.
+# Only the custom domain should be indexed, not the workers.dev addresses.
 https://:worker.:subdomain.workers.dev/*
   X-Robots-Tag: noindex

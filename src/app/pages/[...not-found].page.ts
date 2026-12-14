@@ -27,7 +27,7 @@ export const routeMeta: RouteMeta = {
 })
 export default class NotFoundPage {
   constructor() {
-    // Solo existe durante el SSR: sin esto el Worker respondería 200 a cualquier URL.
+    // Only defined during SSR: without this the Worker would answer 200 to any URL.
     const response = injectResponse();
     if (response) response.statusCode = 404;
   }

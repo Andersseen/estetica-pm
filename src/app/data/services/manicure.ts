@@ -1,6 +1,6 @@
 import type { ContentSectionData } from '../content-section.model';
 
-export const MANICURA_SECTIONS: ContentSectionData[] = [
+export const MANICURE_SECTIONS: ContentSectionData[] = [
   {
     backgroundFlip: false,
     imgSrc: '/img/20.webp',

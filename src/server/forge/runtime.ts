@@ -10,9 +10,9 @@ import { seedPrices } from './seed';
 export interface ServerEnv {
   /** Cloudflare D1. */
   DB?: D1Database;
-  /** Mínimo 32 bytes; firma las sesiones. */
+  /** At least 32 bytes; signs sessions. */
   AUTH_SECRET?: string;
-  /** Contraseña de un solo uso para crear el primer administrador. */
+  /** One-time password to create the first administrator. */
   SETUP_TOKEN?: string;
 }
 
@@ -25,16 +25,16 @@ interface Server {
 
 let server: Promise<Server> | undefined;
 
-/** En Cloudflare la configuración llega en cada petición; en `pnpm dev` no hay bindings. */
+/** On Cloudflare the configuration arrives with each request; `pnpm dev` has no bindings. */
 export function serverEnv(event: H3Event): ServerEnv {
-  // Cuando el SSR de una página llama por dentro a su función `load`, ese evento no trae
-  // `context.cloudflare`; Nitro deja los mismos bindings en `globalThis.__env__`.
+  // When page SSR calls its `load` function internally, that event carries no
+  // `context.cloudflare`; Nitro leaves the same bindings in `globalThis.__env__`.
   const bindings = (event.context['cloudflare']?.env ??
     (globalThis as { __env__?: unknown }).__env__) as ServerEnv | undefined;
   return bindings ?? { SETUP_TOKEN: process.env['SETUP_TOKEN'] };
 }
 
-/** Se construye en la primera petición: Workers no permite I/O al cargar el módulo. */
+/** Built on the first request: Workers does not allow I/O at module load. */
 export function getServer(event: H3Event): Promise<Server> {
   server ??= build(serverEnv(event)).catch((error: unknown) => {
     server = undefined;
@@ -50,7 +50,7 @@ export async function getRuntime(event: H3Event): Promise<ServerRuntime> {
 async function build(env: ServerEnv): Promise<Server> {
   const dev = import.meta.dev === true;
 
-  // Fuera de desarrollo nunca se cae a memoria: perderíamos los cambios del cliente sin avisar.
+  // Never fall back to memory outside development: client changes would be lost silently.
   if (!dev && !env.DB) throw new Error('Missing D1 binding "DB"');
 
   const database = env.DB ? new D1DatabaseAdapter() : new InMemoryDatabaseAdapter();
@@ -61,8 +61,8 @@ async function build(env: ServerEnv): Promise<Server> {
 
   const runtime = new ForgeCmsRuntime<ServerEnv>({
     collections,
-    // Ninguna colección admite archivos todavía, así que el almacenamiento no se usa.
-    // Al añadir imágenes habrá que cambiarlo por R2.
+    // No collection accepts files yet, so storage is unused.
+    // Switch to R2 when adding images.
     adapters: { database, auth, storage: new InMemoryStorageAdapter() },
     env,
   });
@@ -72,7 +72,7 @@ async function build(env: ServerEnv): Promise<Server> {
   const throttle = new DatabaseAuthThrottle({ database });
   await throttle.syncSchema();
 
-  // En desarrollo la base en memoria empieza vacía en cada arranque.
+  // In development the in-memory database starts empty on every run.
   if (dev) await seedPrices(runtime);
 
   return { runtime, throttle };

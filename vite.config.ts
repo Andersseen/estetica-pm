@@ -16,15 +16,15 @@ export default defineConfig(() => ({
     mainFields: ['module'],
   },
   plugins: [
-    // ForgeCMS publica código Ivy parcial: hay que enlazarlo al compilar.
+    // ForgeCMS ships partial Ivy code, which has to be linked at build time.
     angularLinker(),
     analog(),
     angular({ liveReload: false }),
     nitro({
       ssr: true,
-      // Todo estático salvo `/pages/price`, que lee los precios en cada visita.
+      // Everything is static except `/pages/price`, which reads the prices on each visit.
       prerender: {
-        // `about.html` y no `about/index.html`: se sirve sin redirigir a una URL con barra.
+        // `about.html` rather than `about/index.html`: served without a redirect to a trailing slash.
         autoSubfolderIndex: false,
         routes: [
           '/',
@@ -39,11 +39,11 @@ export default defineConfig(() => ({
           '/pages/services/other',
         ],
       },
-      // Las opciones de Nitro van al mismo nivel que las de Analog.
+      // Nitro options sit at the same level as the Analog ones.
       preset: 'cloudflare-module',
-      // La configuración de Cloudflare vive en `wrangler.jsonc`; Nitro no genera la suya.
+      // Cloudflare configuration lives in `wrangler.jsonc`; Nitro does not generate its own.
       cloudflare: { deployConfig: false, nodeCompat: true },
-      // El panel vive solo en el navegador.
+      // The admin panel is client-only.
       routeRules: { '/admin/**': { ssr: false }, '/admin': { ssr: false } },
     }),
     tailwindcss(),

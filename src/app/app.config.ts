@@ -21,7 +21,7 @@ export const appConfig: ApplicationConfig = {
     provideFileRouter(
       withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
       withViewTransitions({ skipInitialTransition: true }),
-      // El panel lee los datos de sus rutas como inputs de componente.
+      // The admin panel reads its route data as component inputs.
       withComponentInputBinding(),
       withExtraRoutes(ADMIN_MOUNT),
     ),
@@ -29,7 +29,7 @@ export const appConfig: ApplicationConfig = {
     provideForgeCms({ baseUrl: '/api/v1', authBaseUrl: '/api/auth', credentials: 'include' }),
     provideClientHydration(withEventReplay()),
     provideMovement({ duration: '800ms', easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }),
-    // Sin `dark`: el modo lo decide el script de index.html (preferencia guardada).
+    // No `dark` here: the script in index.html picks the mode (saved preference).
     provideVoltTheme({ color: 'volt', style: 'sharp' }),
   ],
 };

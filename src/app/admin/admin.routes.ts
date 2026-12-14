@@ -16,11 +16,11 @@ export const ADMIN_ROUTES: Routes = [
     data: {
       config: {
         title: 'Paloma Molero',
-        collections: [{ slug: 'tarifas' }],
+        collections: [{ slug: 'prices' }],
         nav: [
           {
             items: [
-              { label: 'Precios', routerLink: '/admin/collections/tarifas', icon: 'collections' },
+              { label: 'Precios', routerLink: '/admin/collections/prices', icon: 'collections' },
               {
                 label: 'Usuarios',
                 routerLink: '/admin/users',
@@ -34,7 +34,7 @@ export const ADMIN_ROUTES: Routes = [
       },
     },
     children: [
-      { path: '', pathMatch: 'full', redirectTo: 'collections/tarifas' },
+      { path: '', pathMatch: 'full', redirectTo: 'collections/prices' },
       ...forgeAdminContentRoutes(),
       {
         path: 'users',

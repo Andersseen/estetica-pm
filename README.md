@@ -1,62 +1,92 @@
 # Estética Paloma Molero
 
-Web de Paloma Molero, migrada de Next.js (monorepo Nx) a **Analog.js** con Angular 22.
+[![CI](https://github.com/Andersseen/estetica-pm/actions/workflows/ci.yml/badge.svg)](https://github.com/Andersseen/estetica-pm/actions/workflows/ci.yml)
 
-- **Analog.js** (rutas por fichero en `src/app/pages`, SSR/prerender con Nitro)
-- **Tailwind CSS 4**
-- **Volt UI** (`@voltui/components`): botones, navegación, drawer móvil, migas de pan, badge, cards, switch de tema, separador. Skills y servidor MCP instalados con `npx @voltui/agent claude`. La paleta propia redefine sus tokens en `src/styles.css`
-- Tipografías autoalojadas: Cormorant Garamond (títulos) e Inter (texto)
-- **Angular Movement** (`angular-movement`): animaciones de aparición escalonadas y al entrar en vista
-- **View Transitions** nativas del router de Angular para el cambio de página (CSS en `src/styles.css`)
-- **Lumen Icons** (`lumen-icons`): iconos de interfaz (los de marca viven en `src/app/ui/icons.ts`)
+Website of a beauty salon in Madrid, with a small admin panel where the owner edits the price list. The site is in Spanish; the code is in English.
+
+Built with [Analog.js](https://analogjs.org) and Angular 22, content managed with [ForgeCMS](https://forgecms.dev), and hosted on Cloudflare Workers + D1.
+
+## Stack
+
+| Area | Tools |
+| --- | --- |
+| Framework | Analog.js (file-based routing, SSR and prerendering with Nitro), Angular 22 |
+| UI | [Volt UI](https://voltui.dev), Tailwind CSS 4, [Angular Movement](https://angular-movement.andersseen.dev), [Lumen Icons](https://lumen-icons.andersseen.dev) |
+| Content | ForgeCMS on Cloudflare D1 |
+| Hosting | Cloudflare Workers with Static Assets |
+| Quality | ESLint, `ngc` and `tsc` type checks, Vitest, Playwright, GitHub Actions |
+
+## Getting started
+
+Requirements: Node 22 (see `.nvmrc`) and pnpm.
 
 ```bash
 pnpm install
-pnpm dev      # http://localhost:5173
-pnpm build    # dist/analog (Cloudflare Workers)
-pnpm preview  # el build real en local, con D1 (necesita .dev.vars)
-pnpm lint && pnpm typecheck && pnpm test:ci
-pnpm e2e      # Playwright contra el build (antes: pnpm build)
+pnpm dev
 ```
 
-Las URLs se mantienen idénticas a las de Next (`/pages/about`, `/pages/services/facial`, …).
-El contenido está separado de los componentes en `src/app/data`.
+The app runs at http://localhost:5173. `pnpm dev` uses an in-memory database with sample prices, so **changes are lost on restart**.
 
-## Panel de administración (ForgeCMS)
-
-Los precios se editan en `/admin` con [ForgeCMS](https://forgecms.dev/). El resto del contenido sigue en `src/app/data`.
-
-- Todas las páginas se prerenderizan salvo `/pages/price`, que se renderiza en cada visita leyendo la base de datos.
-- Servidor: `src/server/forge` (colecciones, runtime) y `src/server/routes/api`. Panel: `src/app/admin`.
-- `pnpm dev` usa una base en memoria con los precios de ejemplo: **los cambios se pierden al reiniciar**.
-- El primer administrador se crea con `POST /api/bootstrap-admin` (en `pnpm dev` no pide token).
-- Todavía no hay subida de imágenes. Para añadirla hará falta R2.
-
-### Probar el build en local
-
-Crea `.dev.vars` (ignorado por git):
+To run the real build with a local D1, create `.dev.vars` (git-ignored):
 
 ```
 AUTH_SECRET=<openssl rand -base64 48>
-SETUP_TOKEN=<otro valor aleatorio>
+SETUP_TOKEN=<another random value>
 ```
 
-`pnpm build && pnpm preview` arranca en http://localhost:8787.
+```bash
+pnpm build && pnpm preview
+```
 
-## Despliegue: Cloudflare Workers
+It runs at http://localhost:8787.
 
-Las páginas prerenderizadas y los ficheros estáticos los sirve Cloudflare sin ejecutar código. El Worker solo se ejecuta para `/pages/price`, `/admin`, `/api/*` y las direcciones que no existen. La configuración está en `wrangler.jsonc`.
+## Scripts
 
-| Entorno | Cuándo | Worker | Base D1 |
+| Command | Description |
+| --- | --- |
+| `pnpm dev` | Development server |
+| `pnpm build` | Production build into `dist/analog` |
+| `pnpm preview` | Serve the build with `wrangler dev` |
+| `pnpm lint` | ESLint |
+| `pnpm typecheck` | Type check, including Angular templates |
+| `pnpm test` / `pnpm test:ci` | Unit tests (watch / single run) |
+| `pnpm e2e` | Playwright tests against the build (run `pnpm build` first) |
+| `pnpm deploy:pre` / `pnpm deploy:pro` | Manual deploy to preview / production |
+
+## Project structure
+
+```
+src/app/pages     File-based routes (URLs kept from the previous Next.js site)
+src/app/ui        Components
+src/app/data      Static content
+src/app/admin     Admin panel
+src/server/forge  CMS collections and runtime
+src/server/routes API routes
+e2e               Playwright tests
+```
+
+## Architecture
+
+Every page is prerendered except `/pages/price`, which is rendered on each visit from D1. Static files are served without running the Worker; it only runs for the price page, `/admin`, `/api/*` and unknown URLs.
+
+Prices are edited at `/admin`. Client accounts are created in `/admin/users` with the `editor` role. Image uploads are not supported yet (that would need R2).
+
+### Free plan limits
+
+The static pages and the API fit comfortably in the Workers Free plan. Server-rendering `/pages/price` (and the 404 page) does not: it measured 43–277 ms of CPU per request, and the free limit is 10 ms.
+
+## Environments and CI/CD
+
+| Environment | Trigger | Worker | D1 database |
 | --- | --- | --- | --- |
-| Preproducción | cada pull request (`pr-<número>-estetica-pm-pre.<subdominio>.workers.dev`) | `estetica-pm-pre` | `estetica-pm-pre` |
-| Producción | cada push a `main` | `estetica-pm` | `estetica-pm` |
+| Preview | every pull request (`pr-<number>-estetica-pm-pre.<subdomain>.workers.dev`) | `estetica-pm-pre` | `estetica-pm-pre` |
+| Production | every push to `main` | `estetica-pm` | `estetica-pm` |
 
-Todos los pull requests comparten la base de preproducción. Producción no se toca desde un PR.
+GitHub Actions runs lint, type check, unit tests, build and end-to-end tests. Only a build that passed them is deployed, followed by a smoke test. All pull requests share the preview database; production is never touched from a PR.
 
-### Puesta en marcha (una sola vez)
+## First-time Cloudflare setup
 
-1. Inicia sesión y crea las dos bases. Copia cada `database_id` a `wrangler.jsonc`.
+1. Log in and create both databases, then copy each `database_id` into `wrangler.jsonc`.
 
    ```bash
    pnpm exec wrangler login
@@ -64,7 +94,7 @@ Todos los pull requests comparten la base de preproducción. Producción no se t
    pnpm exec wrangler d1 create estetica-pm-pre
    ```
 
-2. Primer despliegue de cada Worker (las versiones de PR necesitan que ya exista) y sus secretos. Usa valores distintos en cada entorno (`openssl rand -base64 48`).
+2. Deploy each Worker once (PR versions require it to exist) and set its secrets, with different values per environment.
 
    ```bash
    pnpm build
@@ -76,25 +106,31 @@ Todos los pull requests comparten la base de preproducción. Producción no se t
    pnpm exec wrangler secret put SETUP_TOKEN --env=""
    ```
 
-3. Crea el administrador de cada entorno (carga también los precios iniciales):
+3. Create the administrator of each environment (this also loads the initial prices):
 
    ```bash
-   curl -X POST https://<dominio>/api/bootstrap-admin \
+   curl -X POST https://<domain>/api/bootstrap-admin \
      -H 'content-type: application/json' -H 'x-setup-token: <SETUP_TOKEN>' \
-     -d '{"email":"<correo>","password":"<contraseña larga>"}'
+     -d '{"email":"<email>","password":"<long password>"}'
    ```
 
-4. En GitHub (*Settings*):
-   - *Secrets and variables → Actions → Secrets*: `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_API_TOKEN` (plantilla *Edit Cloudflare Workers*, con permiso *D1 Edit* añadido).
-   - *Variables*: `CLOUDFLARE_DEPLOY` = `true`. Sin ella, CI prueba pero no despliega.
-   - *Branches*: protege `main` y exige los dos checks de CI antes de fusionar.
+4. In the GitHub repository settings:
+   - Actions secrets: `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` (*Edit Cloudflare Workers* template plus *D1 Edit*).
+   - Actions variables: `CLOUDFLARE_DEPLOY` = `true`. Without it, CI tests but does not deploy.
+   - Protect `main` and require the CI checks.
 
-Las cuentas del cliente se crean en `/admin/users` con el rol `editor`.
+### Custom domain
 
-### Dominio propio
+The domain's DNS has to be on Cloudflare. Add it to the `estetica-pm` Worker (*Settings → Domains & Routes*) and set the `PRODUCTION_URL` variable.
 
-El DNS del dominio tiene que estar en Cloudflare. Añádelo al Worker `estetica-pm` (*Settings → Domains & Routes*) y define la variable `PRODUCTION_URL`. Hazlo cuando producción esté comprobada; hasta entonces la web actual sigue en Vercel.
+### Backups
 
-### Copias de seguridad
+Before any schema change:
 
-Antes de cada cambio de esquema: `pnpm exec wrangler d1 export estetica-pm --remote --output backup.sql`.
+```bash
+pnpm exec wrangler d1 export estetica-pm --remote --output backup.sql
+```
+
+## Assets and rights
+
+This is a client project: the content, images and brand belong to Estética Paloma Molero. See [ASSET-LICENSES.md](ASSET-LICENSES.md) for image provenance.
