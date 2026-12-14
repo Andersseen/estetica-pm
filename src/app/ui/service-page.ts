@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MoveInViewDirective } from 'angular-movement';
+import { MoveAnimateDirective, MoveInViewDirective } from 'angular-movement';
 import { VoltNativeButton } from '@voltui/components';
 import { LmnArrowLeftIcon } from 'lumen-icons/arrow-left';
 import { ServiceBlock } from '../data/service-page.model';
@@ -8,31 +8,29 @@ import { SOCIAL } from '../data/links';
 import { TREATMENTS_SERVICES } from '../data/treatments';
 import { ContentSection } from './content-section';
 import { IconWhatsapp } from './icons';
-import { PageWrapper } from './page-wrapper';
 
 /** Página de servicio: cabecera (primer bloque) y lista de bloques. */
 @Component({
   selector: 'app-service-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, PageWrapper, ContentSection, MoveInViewDirective, VoltNativeButton, LmnArrowLeftIcon, IconWhatsapp],
+  imports: [RouterLink, ContentSection, MoveAnimateDirective, MoveInViewDirective, VoltNativeButton, LmnArrowLeftIcon, IconWhatsapp],
   template: `
-    <app-page-wrapper>
       @if (hero(); as h) {
         <header class="border-b border-line bg-panel">
           <div class="container-page grid items-center gap-8 py-10 lg:grid-cols-2 lg:gap-16 lg:py-16">
             <div>
-              <a routerLink="/pages/treatment" class="inline-flex items-center gap-2 text-sm text-soft hover:text-ink">
+              <a routerLink="/pages/treatment" move="fade-right" [moveDelay]="150" class="inline-flex items-center gap-2 text-sm text-soft hover:text-ink">
                 <lmn-arrow-left [size]="16" /> Todos los tratamientos
               </a>
-              <h1 class="title-xl mt-5">{{ service()?.name }}</h1>
+              <h1 class="title-xl mt-5" move="fade-up" [moveDelay]="250">{{ service()?.name }}</h1>
               @for (p of h.description; track $index) {
-                <p class="lead mt-4">{{ p }}</p>
+                <p class="lead mt-4" move="fade-up" [moveDelay]="350">{{ p }}</p>
               }
-              <a voltButton size="lg" class="mt-7" [href]="whatsapp" target="_blank" rel="noreferrer">
+              <a voltButton size="lg" class="mt-7" move="fade-up" [moveDelay]="450" [href]="whatsapp" target="_blank" rel="noreferrer">
                 <app-icon-whatsapp /> Reserva tu tratamiento
               </a>
             </div>
-            <img [src]="h.imgSrc" [alt]="service()?.name ?? ''" fetchpriority="high" class="aspect-[4/3] w-full rounded-2xl object-cover" />
+            <img [src]="h.imgSrc" [alt]="service()?.name ?? ''" fetchpriority="high" move="blur-in" [moveDelay]="300" class="aspect-[4/3] w-full rounded-2xl object-cover" />
           </div>
         </header>
       }
@@ -63,7 +61,7 @@ import { PageWrapper } from './page-wrapper';
             }
             @case ('cta') {
               <section class="container-page py-10">
-                <div class="relative overflow-hidden rounded-3xl bg-cover bg-center" [style.background-image]="'url(' + block.bg + ')'">
+                <div moveInView="fade-up" class="relative overflow-hidden rounded-3xl bg-cover bg-center" [style.background-image]="'url(' + block.bg + ')'">
                   <div class="flex min-h-72 flex-col items-start justify-end gap-5 bg-gradient-to-t from-black/80 via-black/40 to-black/10 p-8 md:p-12">
                     <h2 class="title-lg max-w-2xl text-white">{{ block.title || 'Reserva tu próxima cita' }}</h2>
                     <a voltButton size="lg" class="!bg-white !text-neutral-900" [href]="whatsapp" target="_blank" rel="noreferrer">
@@ -76,7 +74,6 @@ import { PageWrapper } from './page-wrapper';
           }
         }
       </div>
-    </app-page-wrapper>
   `,
 })
 export class ServicePage {

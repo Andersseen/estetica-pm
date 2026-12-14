@@ -6,27 +6,25 @@ import { LmnArrowRightIcon } from 'lumen-icons/arrow-right';
 import { LANDING_ROWS } from '../data/landing';
 import { SOCIAL } from '../data/links';
 import { IconWhatsapp } from './icons';
-import { PageWrapper } from './page-wrapper';
 
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, MoveAnimateDirective, MoveInViewDirective, VoltNativeButton, LmnArrowRightIcon, IconWhatsapp, PageWrapper],
+  imports: [RouterLink, MoveAnimateDirective, MoveInViewDirective, VoltNativeButton, LmnArrowRightIcon, IconWhatsapp],
   template: `
-    <app-page-wrapper>
       <section class="relative flex min-h-[calc(100svh-4rem)] items-center">
         <div class="fog" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="container-page relative grid items-center gap-10 py-14 lg:grid-cols-[1.15fr_0.85fr]">
-          <div class="text-center lg:text-left" move="fade-up" [moveDuration]="800">
-            <p class="eyebrow !text-ink">Barrio de las Letras · Madrid · desde 1988</p>
-            <h1 class="mt-5 font-display text-6xl font-medium leading-[0.95] sm:text-8xl xl:text-9xl">Paloma Molero</h1>
-            <p class="mt-4 font-display text-2xl italic sm:text-3xl">Centro de estética avanzada</p>
-            <div class="mt-9 flex flex-wrap justify-center gap-3 lg:justify-start">
+          <div class="text-center lg:text-left">
+            <p class="eyebrow !text-ink" move="fade-up" [moveDelay]="100">Barrio de las Letras · Madrid · desde 1988</p>
+            <h1 class="mt-5 font-display text-6xl font-medium leading-[0.95] sm:text-8xl xl:text-9xl" move="fade-up" [moveDelay]="250">Paloma Molero</h1>
+            <p class="mt-4 font-display text-2xl italic sm:text-3xl" move="fade-up" [moveDelay]="400">Centro de estética avanzada</p>
+            <div class="mt-9 flex flex-wrap justify-center gap-3 lg:justify-start" move="fade-up" [moveDelay]="550">
               <a voltButton size="lg" [href]="whatsapp" target="_blank" rel="noreferrer"><app-icon-whatsapp /> Reservar cita</a>
               <a voltButton size="lg" variant="outline" routerLink="/pages/treatment">Ver tratamientos</a>
             </div>
           </div>
-          <div class="mx-auto w-full max-w-xs sm:max-w-sm" move="fade-left" [moveDuration]="900" [moveDelay]="150">
+          <div class="mx-auto w-full max-w-xs sm:max-w-sm" move="blur-in" [moveDuration]="1200" [moveDelay]="300">
             <img src="/img/49.webp" alt="Tratamiento facial en el centro" fetchpriority="high" class="aspect-[3/4] w-full rounded-t-full rounded-b-2xl object-cover shadow-2xl" />
           </div>
         </div>
@@ -41,7 +39,7 @@ import { PageWrapper } from './page-wrapper';
       </section>
 
       <section class="container-page pb-24" aria-labelledby="servicios">
-        <div class="mb-12 text-center">
+        <div class="mb-12 text-center" moveInView="fade-up">
           <p class="eyebrow">Qué hacemos</p>
           <h2 id="servicios" class="title-xl mt-3">Nuestros tratamientos y servicios</h2>
         </div>
@@ -88,7 +86,6 @@ import { PageWrapper } from './page-wrapper';
           </ul>
         </div>
       </section>
-    </app-page-wrapper>
   `,
 })
 export class Home {

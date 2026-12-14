@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { MoveInViewDirective } from 'angular-movement';
 import { VoltNativeButton } from '@voltui/components';
 import { CONTACT, NavigationLink, SOCIAL } from '../data/links';
 import { IconFacebook, IconInstagram, IconWhatsapp } from './icons';
@@ -7,10 +8,10 @@ import { IconFacebook, IconInstagram, IconWhatsapp } from './icons';
 @Component({
   selector: 'app-footer',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, VoltNativeButton, IconFacebook, IconInstagram, IconWhatsapp],
+  imports: [RouterLink, MoveInViewDirective, VoltNativeButton, IconFacebook, IconInstagram, IconWhatsapp],
   template: `
     <section class="border-t border-line bg-panel">
-      <div class="container-page flex flex-col items-center gap-5 py-16 text-center">
+      <div class="container-page flex flex-col items-center gap-5 py-16 text-center" moveInView="fade-up">
         <p class="eyebrow">Te esperamos</p>
         <h2 class="title-lg max-w-xl">Reserva tu cita en el Barrio de las Letras</h2>
         <div class="flex flex-wrap justify-center gap-3">

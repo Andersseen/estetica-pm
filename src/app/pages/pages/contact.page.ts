@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { RouteMeta } from '@analogjs/router';
+import { MoveAnimateDirective, MoveInViewDirective } from 'angular-movement';
 import { VoltCard, VoltCardContent, VoltNativeButton, VoltSeparator } from '@voltui/components';
 import { CONTACT, SOCIAL } from '../../data/links';
 import { IconWhatsapp } from '../../ui/icons';
-import { PageWrapper } from '../../ui/page-wrapper';
 
 export const routeMeta: RouteMeta = { title: 'Contacto · Estética Paloma Molero' };
 
@@ -14,16 +14,15 @@ const MAP_URL =
 @Component({
   selector: 'app-contact-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageWrapper, VoltCard, VoltCardContent, VoltNativeButton, VoltSeparator, IconWhatsapp],
+  imports: [MoveAnimateDirective, MoveInViewDirective, VoltCard, VoltCardContent, VoltNativeButton, VoltSeparator, IconWhatsapp],
   template: `
-    <app-page-wrapper>
       <div class="container-page py-14 lg:py-20">
         <header class="mb-10">
-          <p class="eyebrow">Contacto</p>
-          <h1 class="title-xl mt-3">Ven a vernos</h1>
+          <p class="eyebrow" move="fade-up" [moveDelay]="150">Contacto</p>
+          <h1 class="title-xl mt-3" move="fade-up" [moveDelay]="250">Ven a vernos</h1>
         </header>
         <div class="grid gap-5 lg:grid-cols-[1fr_1.6fr]">
-          <volt-card class="block">
+          <volt-card class="block" moveInView="fade-up" [moveDelay]="350">
             <volt-card-content class="space-y-5 p-6">
               <div>
                 <p class="eyebrow mb-2">Dirección</p>
@@ -49,10 +48,9 @@ const MAP_URL =
               </a>
             </volt-card-content>
           </volt-card>
-          <iframe class="h-full min-h-96 w-full rounded-2xl border border-line" title="Mapa del centro" loading="lazy" [src]="mapUrl"></iframe>
+          <iframe moveInView="fade-up" [moveDelay]="500" class="h-full min-h-96 w-full rounded-2xl border border-line" title="Mapa del centro" loading="lazy" [src]="mapUrl"></iframe>
         </div>
       </div>
-    </app-page-wrapper>
   `,
 })
 export default class ContactPage {
