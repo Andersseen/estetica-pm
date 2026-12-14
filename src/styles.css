@@ -3,6 +3,9 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/cormorant-garamond';
 
+/* Las clases que usa el panel de ForgeCMS. */
+@source '../node_modules/@forge-cms/admin';
+
 @theme inline {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Cormorant Garamond Variable', Georgia, serif;

@@ -48,3 +48,7 @@ Thumbs.db
 
 # Vitest output
 .vitest/
+
+# Cloudflare
+.wrangler/
+.dev.vars
