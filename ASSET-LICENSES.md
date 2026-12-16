@@ -8,7 +8,7 @@ documents in access-controlled storage.
 | --- | --- | --- | --- |
 | `/img/body-care-still-life.webp` | VERIFIED | OpenAI image generation in ChatGPT, 14 December 2026. Created for this site from a text prompt describing folded towels, wooden massage tools and an unbranded ceramic bowl. | The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) assign OpenAI’s rights in outputs to the user to the extent permitted by law. No provider credit is specified for this asset under those terms. |
 | `/img/facial-massage-portrait.webp` and `/img/facial-massage-card.webp` | VERIFIED | OpenAI image generation in ChatGPT, 14 December 2026. Generated from a text prompt describing seated facial massage with fingers resting on the temple. Two crops of the same original for the home mosaic and treatment card. | The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) assign OpenAI’s rights in outputs to the user to the extent permitted by law. No provider credit is specified for this asset under those terms. |
-| `/img/facial-care.webp` | VERIFIED | OpenAI image generation in ChatGPT, 14 December 2026. Generated from a text prompt describing facial care with a cotton pad, for the home mosaic and facial introduction. | The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) assign OpenAI’s rights in outputs to the user to the extent permitted by law. No provider credit is specified for this asset under those terms. |
+| `/img/facial-care.webp` | VERIFIED | OpenAI image generation in ChatGPT, 14 December 2026. Generated from a text prompt describing facial care with a cotton pad, for the home mosaic and facial introduction. Edited with OpenAI image generation on 16 December 2026 using the original generated image as the reference to close the client’s eyes. | The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) assign OpenAI’s rights in outputs to the user to the extent permitted by law. No provider credit is specified for this asset under those terms. |
 | `/img/manicure-detail.webp` | VERIFIED | OpenAI image generation in ChatGPT, 14 December 2026. Generated from a text prompt describing a technician filing a fingernail, for the home mosaic and manicure service header. | The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) assign OpenAI’s rights in outputs to the user to the extent permitted by law. No provider credit is specified for this asset under those terms. |
 | `/img/diode-laser-detail.webp` | VERIFIED | OpenAI image generation in ChatGPT, 14 December 2026. Generated from a text prompt describing illustrative diode laser treatment with an unbranded handpiece, for the home laser introduction. | The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) assign OpenAI’s rights in outputs to the user to the extent permitted by law. No provider credit is specified for this asset under those terms. |
 | `/img/tanning-detail.webp` | VERIFIED | OpenAI image generation in ChatGPT, 14 December 2026. Generated from a text prompt describing an illustration of a warm skin tone, for the home tanning introduction and tanning service header. | The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) assign OpenAI’s rights in outputs to the user to the extent permitted by law. No provider credit is specified for this asset under those terms. |
@@ -30,3 +30,26 @@ date and any reference material used. Use VERIFIED when supporting evidence
 covers the intended use, UNVERIFIED while evidence is missing, and REPLACEMENT
 REQUIRED when the asset has been selected for removal or replacement. Earlier
 assets absent from this file still need documentation.
+
+## Facial treatment photographs
+
+These images were generated for this site from text prompts without reference
+photographs. They illustrate the treatments using fictional models and generic
+props and equipment. For future images, show a recognizable step of the service
+and keep the subjects’ attention on the treatment. Check that the eyes look
+natural and that the tools and gestures match the service.
+
+The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/)
+assign OpenAI’s rights in outputs to the user to the extent permitted by law.
+No provider credit is specified for these assets under those terms.
+
+| Image | Status | Source and creation |
+| --- | --- | --- |
+| `/img/facial-consultation.webp` | VERIFIED | OpenAI image generation in ChatGPT, 16 December 2026. Text prompt depicting a skincare consultation with a handheld mirror. |
+| `/img/facial-carboxytherapy.webp` | VERIFIED | OpenAI image generation in ChatGPT, 16 December 2026. Text prompt depicting a facial treatment with a pen-shaped applicator. |
+| `/img/facial-oxygen.webp` | VERIFIED | OpenAI image generation in ChatGPT, 16 December 2026. Text prompt depicting a facial treatment with a fine mist applicator. |
+| `/img/facial-radiofrequency.webp` | VERIFIED | OpenAI image generation in ChatGPT, 16 December 2026. Text prompt depicting an illustrative radiofrequency applicator on the jawline. |
+| `/img/facial-mesoboost.webp` | VERIFIED | OpenAI image generation in ChatGPT, 16 December 2026. Text prompt depicting an unbranded skincare serum and cosmetic applicator. |
+| `/img/facial-carbon-peel.webp` | VERIFIED | OpenAI image generation in ChatGPT, 16 December 2026. Text prompt depicting a charcoal facial mask applied with a brush. |
+| `/img/facial-pigmentation.webp` | VERIFIED | OpenAI image generation in ChatGPT, 16 December 2026. Text prompt depicting a consultation assessing natural pigmentation with a magnifying lens. |
+| `/img/facial-microexfoliation.webp` | VERIFIED | OpenAI image generation in ChatGPT, 16 December 2026. Text prompt depicting a facial exfoliation applicator placed against the cheek. |

@@ -43,7 +43,7 @@ import { IconWhatsapp } from './icons';
                 <app-icon-whatsapp /> Reserva tu tratamiento
               </a>
             </div>
-            <img [src]="h.imgSrc" [alt]="service()?.name ?? ''" fetchpriority="high" move="blur-in" [moveDelay]="300" class="aspect-[4/3] w-full rounded-2xl object-cover" />
+            <img [src]="h.imgSrc" [alt]="h.imgAlt ?? service()?.name ?? ''" fetchpriority="high" move="blur-in" [moveDelay]="300" class="aspect-[4/3] w-full rounded-2xl object-cover" />
           </div>
         </header>
       }

@@ -4,7 +4,8 @@ export const FACIAL_SECTIONS: ContentSectionData[] = [
   // First Section
   {
     backgroundFlip: false,
-    imgSrc: '/img/40.webp',
+    imgSrc: '/img/facial-consultation.webp',
+    imgAlt: 'Consulta de cuidado facial con una especialista',
     button: true,
     imgSide: 'R',
     pageTitle: true,
@@ -27,7 +28,8 @@ export const FACIAL_SECTIONS: ContentSectionData[] = [
   // Second Section
   {
     backgroundFlip: true,
-    imgSrc: '/img/41.webp',
+    imgSrc: '/img/facial-carboxytherapy.webp',
+    imgAlt: 'Especialista acercando un aplicador a la mejilla',
     button: false,
     imgSide: 'L',
     pageTitle: false,
@@ -41,7 +43,8 @@ export const FACIAL_SECTIONS: ContentSectionData[] = [
   // third Section
   {
     backgroundFlip: false,
-    imgSrc: '/img/2.webp',
+    imgSrc: '/img/facial-oxygen.webp',
+    imgAlt: 'Aplicación de una bruma fina sobre el rostro',
     button: false,
     imgSide: 'R',
     pageTitle: false,
@@ -53,7 +56,8 @@ export const FACIAL_SECTIONS: ContentSectionData[] = [
   // fourth Section
   {
     backgroundFlip: true,
-    imgSrc: '/img/42.webp',
+    imgSrc: '/img/facial-radiofrequency.webp',
+    imgAlt: 'Aplicador facial junto a la línea de la mandíbula',
     button: false,
     imgSide: 'L',
     pageTitle: false,
@@ -65,7 +69,8 @@ export const FACIAL_SECTIONS: ContentSectionData[] = [
   // fifth Section
   {
     backgroundFlip: false,
-    imgSrc: '/img/8.webp',
+    imgSrc: '/img/facial-mesoboost.webp',
+    imgAlt: 'Frasco de sérum con un aplicador cosmético',
     button: false,
     imgSide: 'R',
     pageTitle: false,
@@ -84,7 +89,8 @@ export const FACIAL_SECTIONS: ContentSectionData[] = [
   // 7 Section
   {
     backgroundFlip: true,
-    imgSrc: '/img/16.webp',
+    imgSrc: '/img/facial-carbon-peel.webp',
+    imgAlt: 'Aplicación con brocha de una mascarilla de carbón',
     button: false,
     imgSide: 'L',
     pageTitle: false,
@@ -100,7 +106,8 @@ export const FACIAL_SECTIONS: ContentSectionData[] = [
   },
   {
     backgroundFlip: false,
-    imgSrc: '/img/43.webp',
+    imgSrc: '/img/facial-pigmentation.webp',
+    imgAlt: 'Especialista examinando con una lupa la pigmentación de la mejilla',
     button: false,
     imgSide: 'R',
     pageTitle: false,
@@ -140,7 +147,8 @@ export const FACIAL_SECTIONS: ContentSectionData[] = [
   // 8 Section
   {
     backgroundFlip: true,
-    imgSrc: '/img/3.webp',
+    imgSrc: '/img/facial-microexfoliation.webp',
+    imgAlt: 'Aplicador de microexfoliación sobre la mejilla',
     button: false,
     imgSide: 'L',
     pageTitle: false,
