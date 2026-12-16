@@ -43,7 +43,18 @@ import { IconWhatsapp } from './icons';
                 <app-icon-whatsapp /> Reserva tu tratamiento
               </a>
             </div>
-            <img [src]="h.imgSrc" [alt]="h.imgAlt ?? service()?.name ?? ''" fetchpriority="high" move="blur-in" [moveDelay]="300" class="aspect-[4/3] w-full rounded-2xl object-cover" />
+            <img
+              [src]="h.imgSrc"
+              [alt]="h.imgAlt ?? service()?.name ?? ''"
+              [attr.width]="h.responsiveImage?.width"
+              [attr.height]="h.responsiveImage?.height"
+              [attr.srcset]="h.responsiveImage?.srcset"
+              [attr.sizes]="h.responsiveImage ? heroImageSizes : null"
+              fetchpriority="high"
+              move="blur-in"
+              [moveDelay]="300"
+              class="aspect-[4/3] h-auto w-full rounded-2xl object-cover"
+            />
           </div>
         </header>
       }
@@ -58,7 +69,7 @@ import { IconWhatsapp } from './icons';
               <section class="container-page grid gap-8 py-10 lg:grid-cols-2 lg:gap-16 lg:py-14">
                 <div class="grid grid-cols-2 gap-4" moveInView="fade-up">
                   @for (src of block.images; track src) {
-                    <img [src]="src" alt="" loading="lazy" class="aspect-[3/4] w-full rounded-2xl object-cover" />
+                    <img [src]="src" alt="" loading="lazy" decoding="async" class="aspect-[3/4] w-full rounded-2xl object-cover" />
                   }
                 </div>
                 <div class="self-center" moveInView="fade-up">
@@ -74,8 +85,9 @@ import { IconWhatsapp } from './icons';
             }
             @case ('cta') {
               <section class="container-page py-10">
-                <div moveInView="fade-up" class="relative overflow-hidden rounded-3xl bg-cover bg-center" [style.background-image]="'url(' + block.bg + ')'">
-                  <div class="flex min-h-72 flex-col items-start justify-end gap-5 bg-gradient-to-t from-black/80 via-black/40 to-black/10 p-8 md:p-12">
+                <div moveInView="fade-up" class="relative overflow-hidden rounded-3xl bg-neutral-800">
+                  <img [src]="block.bg" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover" />
+                  <div class="relative flex min-h-72 flex-col items-start justify-end gap-5 bg-gradient-to-t from-black/80 via-black/40 to-black/10 p-8 md:p-12">
                     <h2 class="title-lg max-w-2xl text-white">{{ block.title || 'Reserva tu próxima cita' }}</h2>
                     <a voltButton size="lg" class="!bg-white !text-neutral-900" [href]="whatsapp" target="_blank" rel="noreferrer">
                       <app-icon-whatsapp /> Reserva tu tratamiento
@@ -94,6 +106,7 @@ export class ServicePage {
   /** Route identifier, e.g. "facial". */
   readonly slug = input.required<string>();
   protected readonly whatsapp = SOCIAL.whatsapp;
+  protected readonly heroImageSizes = '(min-width: 72rem) 30.5rem, (min-width: 64rem) calc((100vw - 11rem) / 2), (min-width: 48rem) calc(100vw - 7rem), (min-width: 40rem) calc(100vw - 4rem), calc(100vw - 2.5rem)';
 
   protected readonly service = computed(() =>
     TREATMENTS_SERVICES.find((t) => t.route.endsWith('/' + this.slug())),

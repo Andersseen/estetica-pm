@@ -37,7 +37,7 @@ export const TANNING_PAGE: ServiceBlock[] = [
   { kind: 'content', data: TANNING_SECTIONS[0] },
   {
     kind: 'gallery',
-    images: ['/img/28.webp', '/img/27.webp'],
+    images: ['/img/tanning-spray.webp', '/img/tanning-preparation.webp'],
     texts: [
       { tag: 'h6', text: 'RECOMENDACIONES' },
       { tag: 'h5', text: 'ANTES DEL BRONCEADO' },
@@ -58,14 +58,14 @@ export const TANNING_PAGE: ServiceBlock[] = [
     ],
   },
   { kind: 'content', data: TANNING_SECTIONS[1] },
-  { kind: 'cta', bg: '/img/29.webp', title: 'BRONCEADO SIN SOL' },
+  { kind: 'cta', bg: '/img/tanning-booking.webp', title: 'BRONCEADO SIN SOL' },
 ];
 
 export const MANICURE_PAGE: ServiceBlock[] = [
   { kind: 'content', data: MANICURE_SECTIONS[0] },
   {
     kind: 'gallery',
-    images: ['/img/39.webp', '/img/38.webp'],
+    images: ['/img/pedicure-gallery.webp', '/img/manicure-gel-polish.webp'],
     texts: [
       { tag: 'h6', text: 'Algunos de los tratamientos más destacados son:' },
       { tag: 'h5', text: 'Esmaltado permanente' },
@@ -76,5 +76,5 @@ export const MANICURE_PAGE: ServiceBlock[] = [
       { tag: 'p', text: 'Ahorrarás tiempo y tus uñas lucirán siempre como recién pintadas.' },
     ],
   },
-  { kind: 'cta', bg: '/img/37.webp', spaced: true },
+  { kind: 'cta', bg: '/img/manicure-booking.webp', spaced: true },
 ];

@@ -31,14 +31,14 @@ export const TREATMENTS_SERVICES: TreatmentService[] = [
   {
     id: 4,
     name: 'Bronceado',
-    img: '/7.webp',
+    img: '/img/tanning-treatment-card.webp',
     route: '/pages/services/bronceado',
     summary: 'Bronceado con caña de azúcar y cabina vertical de rayos UVA.',
   },
   {
     id: 5,
     name: 'Pedicura - Manicura',
-    img: '/4.webp',
+    img: '/img/manicure-treatment-card.webp',
     route: '/pages/services/manicura',
     summary: 'Manicura, pedicura y esmaltado permanente.',
   },
