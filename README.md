@@ -131,6 +131,12 @@ Before any schema change:
 pnpm exec wrangler d1 export estetica-pm --remote --output backup.sql
 ```
 
+## SEO
+
+Titles, descriptions and the public address live in `src/app/data/seo.ts`. From there come the canonical and Open Graph tags, the schema.org data (`BeautySalon`, breadcrumbs, services) and `/sitemap.xml`. A new page needs an entry there; anything without one is marked `noindex`.
+
+The public address is `https://www.palomamolero.com` (also written in `public/robots.txt`). Until that domain points to this Worker, shared links to any other address show no preview image, and `workers.dev` addresses are not indexed.
+
 ## Legal pages
 
 `/pages/legal-notice`, `/pages/privacy` and `/pages/cookies`, linked from the footer. **They are a draft and need legal review before the site goes live.**

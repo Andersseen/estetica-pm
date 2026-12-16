@@ -4,8 +4,9 @@ import { RouterLink } from '@angular/router';
 import { PENDING } from '../../data/legal';
 import { CONTACT } from '../../data/links';
 import { LegalPage } from '../../ui/legal-page';
+import { PAGE_SEO } from '../../data/seo';
 
-export const routeMeta: RouteMeta = { title: 'Aviso legal · Estética Paloma Molero' };
+export const routeMeta: RouteMeta = { title: PAGE_SEO['/pages/legal-notice'].title };
 
 @Component({
   selector: 'app-legal-notice-page',

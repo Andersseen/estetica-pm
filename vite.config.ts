@@ -40,6 +40,7 @@ export default defineConfig(() => ({
           '/pages/services/laser',
           '/pages/services/manicura',
           '/pages/services/other',
+          '/sitemap.xml',
         ],
       },
       // Nitro options sit at the same level as the Analog ones.
@@ -47,7 +48,11 @@ export default defineConfig(() => ({
       // Cloudflare configuration lives in `wrangler.jsonc`; Nitro does not generate its own.
       cloudflare: { deployConfig: false, nodeCompat: true },
       // The admin panel is client-only.
-      routeRules: { '/admin/**': { ssr: false }, '/admin': { ssr: false } },
+      routeRules: {
+        '/admin/**': { ssr: false, headers: { 'x-robots-tag': 'noindex' } },
+        '/admin': { ssr: false, headers: { 'x-robots-tag': 'noindex' } },
+        '/api/**': { headers: { 'x-robots-tag': 'noindex' } },
+      },
     }),
     tailwindcss(),
   ],

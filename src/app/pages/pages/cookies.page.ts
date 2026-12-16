@@ -2,8 +2,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouteMeta } from '@analogjs/router';
 import { RouterLink } from '@angular/router';
 import { LegalPage } from '../../ui/legal-page';
+import { PAGE_SEO } from '../../data/seo';
 
-export const routeMeta: RouteMeta = { title: 'Política de cookies · Estética Paloma Molero' };
+export const routeMeta: RouteMeta = { title: PAGE_SEO['/pages/cookies'].title };
 
 // Keep the table in sync with what the site really stores: a new analytics or embed changes this page.
 @Component({
