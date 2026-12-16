@@ -24,7 +24,7 @@ export const TREATMENTS_SERVICES: TreatmentService[] = [
   {
     id: 3,
     name: 'Depilación Láser',
-    img: '/3.webp',
+    img: '/img/laser-treatment-card.webp',
     route: '/pages/services/laser',
     summary: 'Láser diodo de alta potencia: más eficaz y más rápido.',
   },
