@@ -45,7 +45,7 @@ export const TREATMENTS_SERVICES: TreatmentService[] = [
   {
     id: 6,
     name: 'Otros Servicios',
-    img: '/5.webp',
+    img: '/img/other-treatment-card.webp',
     route: '/pages/services/other',
     summary: 'Cejas, pestañas, maquillaje, micropigmentación y depilación.',
   },

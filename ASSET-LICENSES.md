@@ -63,6 +63,28 @@ No provider credit is specified for these assets under those terms.
 | `/img/tanning-booking.webp` | VERIFIED | A still life with an arm and folded linen in warm light. |
 | `/img/manicure-detail-{480,768}.webp` and `/img/tanning-detail-{480,768}.webp` | VERIFIED | Responsive WebP derivatives of the previously generated manicure and tanning hero photographs. |
 
+## Other treatment photographs
+
+Created for this site with OpenAI image generation in ChatGPT on 16 December
+2026 from text prompts without reference photographs. The scenes depict
+fictional people and generic tools for illustrative use.
+
+The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/)
+assign OpenAI’s rights in outputs to the user to the extent permitted by law.
+No provider credit is specified for these assets under those terms.
+
+| Image | Status | Source and creation |
+| --- | --- | --- |
+| `/img/other-lash-lift.webp` and its 480w and 768w variants | VERIFIED | An illustrative lash lift with a silicone shield and a lash comb. |
+| `/img/other-brow-tint.webp` | VERIFIED | A close-up of a professional applying brow tint with an angled brush. |
+| `/img/other-threading.webp` | VERIFIED | A close-up of an illustrative eyebrow threading appointment. |
+| `/img/other-waxing.webp` | VERIFIED | A professional applying cosmetic wax to the shin with a wooden spatula. |
+| `/img/other-makeup.webp` | VERIFIED | A makeup artist applying blush to a client’s cheek. |
+| `/img/other-micropigmentation.webp` | VERIFIED | A cosmetic pigment pen positioned near the lip contour. |
+| `/img/other-microshading.webp` | VERIFIED | A close-up of a powered cosmetic applicator beside a softly shaded brow. |
+| `/img/other-microblading.webp` | VERIFIED | A manual cosmetic stylus beside hair-like guide strokes on a brow. |
+| `/img/other-treatment-card.webp` | VERIFIED | A portrait of an illustrative brow grooming appointment for the treatment catalog. |
+
 ## Recording additional assets
 
 Record the path, source URL or internal record, creator/provider, applicable

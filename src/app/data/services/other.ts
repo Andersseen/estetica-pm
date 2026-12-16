@@ -3,7 +3,13 @@ import type { ContentSectionData } from '../content-section.model';
 export const OTHER_SECTIONS: ContentSectionData[] = [
   {
     backgroundFlip: false,
-    imgSrc: '/img/18.webp',
+    imgSrc: '/img/other-lash-lift.webp',
+    imgAlt: 'Profesional peinando las pestañas sobre un molde de silicona',
+    responsiveImage: {
+      width: 1000,
+      height: 750,
+      srcset: '/img/other-lash-lift-480.webp 480w, /img/other-lash-lift-768.webp 768w, /img/other-lash-lift.webp 1000w',
+    },
     button: true,
     imgSide: 'R',
     pageTitle: false,
@@ -24,7 +30,8 @@ export const OTHER_SECTIONS: ContentSectionData[] = [
   },
   {
     backgroundFlip: true,
-    imgSrc: '/img/1.webp',
+    imgSrc: '/img/other-brow-tint.webp',
+    imgAlt: 'Aplicación de tinte en la ceja con un pincel fino',
     button: false,
     imgSide: 'L',
     pageTitle: false,
@@ -37,7 +44,8 @@ export const OTHER_SECTIONS: ContentSectionData[] = [
   },
   {
     backgroundFlip: false,
-    imgSrc: '/img/14.webp',
+    imgSrc: '/img/other-threading.webp',
+    imgAlt: 'Depilación de cejas con un hilo de algodón',
     button: false,
     imgSide: 'R',
     pageTitle: false,
@@ -52,7 +60,8 @@ export const OTHER_SECTIONS: ContentSectionData[] = [
   },
   {
     backgroundFlip: true,
-    imgSrc: '/img/9.webp',
+    imgSrc: '/img/other-waxing.webp',
+    imgAlt: 'Aplicación de cera con una espátula en la pierna',
     button: false,
     imgSide: 'L',
     pageTitle: false,
@@ -66,7 +75,8 @@ export const OTHER_SECTIONS: ContentSectionData[] = [
   },
   {
     backgroundFlip: false,
-    imgSrc: '/img/45.webp',
+    imgSrc: '/img/other-makeup.webp',
+    imgAlt: 'Aplicación de colorete con una brocha de maquillaje',
     button: false,
     imgSide: 'R',
     pageTitle: false,
@@ -79,7 +89,8 @@ export const OTHER_SECTIONS: ContentSectionData[] = [
   },
   {
     backgroundFlip: true,
-    imgSrc: '/img/49.webp',
+    imgSrc: '/img/other-micropigmentation.webp',
+    imgAlt: 'Aplicador de micropigmentación junto al contorno de los labios',
     button: false,
     imgSide: 'L',
     pageTitle: false,
@@ -91,7 +102,8 @@ export const OTHER_SECTIONS: ContentSectionData[] = [
   },
   {
     backgroundFlip: false,
-    imgSrc: '/img/51.webp',
+    imgSrc: '/img/other-microshading.webp',
+    imgAlt: 'Detalle de un aplicador de microshading junto a la ceja',
     button: false,
     imgSide: 'R',
     pageTitle: false,
@@ -103,7 +115,8 @@ export const OTHER_SECTIONS: ContentSectionData[] = [
   },
   {
     backgroundFlip: true,
-    imgSrc: '/img/50.webp',
+    imgSrc: '/img/other-microblading.webp',
+    imgAlt: 'Herramienta manual de microblading junto al diseño de la ceja',
     button: false,
     imgSide: 'L',
     pageTitle: false,
