@@ -138,7 +138,7 @@ const business = {
   '@id': BUSINESS_ID,
   name: SITE_NAME,
   url: absoluteUrl('/'),
-  image: [absoluteUrl('/img/47.webp'), absoluteUrl(SHARE_IMAGE.path)],
+  image: [absoluteUrl(SHARE_IMAGE.path)],
   logo: absoluteUrl('/icon-512.png'),
   description: PAGE_SEO['/'].description,
   foundingDate: '1988',

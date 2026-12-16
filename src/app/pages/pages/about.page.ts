@@ -28,7 +28,16 @@ export const routeMeta: RouteMeta = { title: PAGE_SEO['/pages/about'].title };
           </div>
         </div>
         <div moveInView="fade-up">
-          <img src="/img/47.webp" alt="Fachada del Centro de Estética Paloma Molero" class="aspect-[4/3] w-full rounded-2xl object-cover shadow-2xl" />
+          <img
+            src="/img/salon-care-still-life.webp"
+            alt="Toalla, cuenco y productos de cuidado sobre una encimera de piedra"
+            width="1000"
+            height="750"
+            srcset="/img/salon-care-still-life-480.webp 480w, /img/salon-care-still-life-768.webp 768w, /img/salon-care-still-life.webp 1000w"
+            sizes="(min-width: 72rem) 30.5rem, (min-width: 64rem) calc((100vw - 11rem) / 2), (min-width: 48rem) calc(100vw - 7rem), (min-width: 40rem) calc(100vw - 4rem), calc(100vw - 2.5rem)"
+            fetchpriority="high"
+            class="h-auto w-full rounded-2xl shadow-2xl"
+          />
         </div>
       </div>
   `,
