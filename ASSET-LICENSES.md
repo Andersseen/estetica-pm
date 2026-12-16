@@ -21,6 +21,26 @@ to 1920 × 1280 and encoded as WebP.
 
 The six new photographs were generated from text prompts without source photos. They illustrate services and do not depict the actual salon, staff, clients, or equipment.
 
+## Body treatment photographs
+
+Created for this site with OpenAI image generation in ChatGPT on 16 December
+2026 from text prompts without reference photographs. The scenes depict
+fictional people and generic equipment for illustrative use.
+
+The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/)
+assign OpenAI’s rights in outputs to the user to the extent permitted by law.
+No provider credit is specified for these assets under those terms.
+
+| Image | Status | Source and creation |
+| --- | --- | --- |
+| `/img/body-radiofrequency.webp` | VERIFIED | Text prompt depicting a round radiofrequency applicator on the leg. |
+| `/img/body-electromagnetic-treatment.webp` | VERIFIED | Text prompt depicting a generic electromagnetic treatment applicator secured to the thigh. |
+| `/img/body-pressotherapy.webp` | VERIFIED | Text prompt depicting segmented pneumatic compression boots. |
+| `/img/body-lymphatic-massage.webp` | VERIFIED | Text prompt depicting a practitioner’s hands performing a gentle calf massage. |
+| `/img/body-roller-massage.webp` | VERIFIED | Text prompt depicting a generic motorized roller applicator on the leg. |
+| `/img/body-wood-therapy.webp` | VERIFIED | Text prompt depicting a wooden massage roller in use on the calf. |
+| `/img/body-treatment-card.webp` | VERIFIED | Text prompt depicting a skincare professional preparing the treatment bed for a body-care appointment. |
+
 ## Recording additional assets
 
 Record the path, source URL or internal record, creator/provider, applicable
