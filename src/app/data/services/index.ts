@@ -17,7 +17,7 @@ export const LASER_PAGE: ServiceBlock[] = [
   { kind: 'content', data: LASER_SECTIONS[0] },
   {
     kind: 'gallery',
-    images: ['/img/10.webp', '/img/11.webp'],
+    images: ['/img/laser-preparation-gallery.webp', '/img/laser-handpiece-gallery.webp'],
     large: true,
     texts: [
       {
@@ -28,7 +28,7 @@ export const LASER_PAGE: ServiceBlock[] = [
   },
   {
     kind: 'cta',
-    bg: '/img/36.webp',
+    bg: '/img/laser-booking-background.webp',
     title: '¿QUIERES PROBARLO Y CONSTATAR POR TI MISM@ LA REVOLUCIÓN EN DEPILACIÓN?',
   },
 ];

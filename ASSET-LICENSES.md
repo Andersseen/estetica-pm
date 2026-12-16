@@ -73,3 +73,22 @@ No provider credit is specified for these assets under those terms.
 | `/img/facial-carbon-peel.webp` | VERIFIED | OpenAI image generation in ChatGPT, 16 December 2026. Text prompt depicting a charcoal facial mask applied with a brush. |
 | `/img/facial-pigmentation.webp` | VERIFIED | OpenAI image generation in ChatGPT, 16 December 2026. Text prompt depicting a consultation assessing natural pigmentation with a magnifying lens. |
 | `/img/facial-microexfoliation.webp` | VERIFIED | OpenAI image generation in ChatGPT, 16 December 2026. Text prompt depicting a facial exfoliation applicator placed against the cheek. |
+
+
+## Laser hair removal photographs
+
+Created for this site with OpenAI image generation in ChatGPT on 16 December
+2026 from text prompts without reference photographs. The scenes depict
+fictional people and generic equipment for illustrative use.
+
+The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/)
+assign OpenAI’s rights in outputs to the user to the extent permitted by law.
+No provider credit is specified for these assets under those terms.
+
+| Image | Status | Source and creation |
+| --- | --- | --- |
+| `/img/laser-treatment-hero.webp` | VERIFIED | Text prompt depicting a diode laser hair removal appointment in progress. |
+| `/img/laser-preparation-gallery.webp` | VERIFIED | Text prompt depicting a client preparing for laser hair removal with protective eyewear. |
+| `/img/laser-handpiece-gallery.webp` | VERIFIED | Text prompt depicting an unbranded diode handpiece resting against the forearm. |
+| `/img/laser-booking-background.webp` | VERIFIED | Text prompt depicting a treatment bed, a folded towel and protective eyewear. |
+| `/img/laser-treatment-card.webp` | VERIFIED | Text prompt depicting an esthetician preparing a diode handpiece by the treatment bed. |

@@ -3,7 +3,8 @@ import type { ContentSectionData } from '../content-section.model';
 export const LASER_SECTIONS: ContentSectionData[] = [
   {
     backgroundFlip: false,
-    imgSrc: '/img/22.jpg',
+    imgSrc: '/img/laser-treatment-hero.webp',
+    imgAlt: 'Especialista aplicando el láser de diodo en la pierna de una clienta',
     button: true,
     imgSide: 'R',
     pageTitle: true,
