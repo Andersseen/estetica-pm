@@ -58,7 +58,7 @@ No provider credit is specified for these assets under those terms.
 | Image | Status | Source and creation |
 | --- | --- | --- |
 | `/img/pedicure-detail.webp` and `/img/pedicure-gallery.webp` | VERIFIED | An illustrative pedicure with a nail file, cropped for the home service row and the gallery. |
-| `/img/manicure-gel-polish.webp` and `/img/manicure-treatment-card.webp` | VERIFIED | An illustrative gel manicure, cropped for the gallery and the treatment catalog. |
+| `/img/manicure-gel-polish.webp` and `/img/manicure-treatment-card.webp` | VERIFIED | An illustrative gel manicure, regenerated on 16 December 2026 using the earlier generated scene as a reference to correct hand proportions. Cropped for the gallery and the treatment catalog. |
 | `/img/manicure-booking.webp` | VERIFIED | A still life of manicure tools on a warm neutral background. |
 | `/img/tanning-spray.webp` and `/img/tanning-treatment-card.webp` | VERIFIED | An illustrative sunless spray tan, cropped for the gallery and the treatment catalog. |
 | `/img/tanning-preparation.webp` | VERIFIED | A still life of body exfoliation supplies. |
