@@ -10,7 +10,7 @@ export const TREATMENTS_SERVICES: TreatmentService[] = [
   {
     id: 1,
     name: 'Tratamientos Faciales',
-    img: '/1.webp',
+    img: '/img/facial-massage-card.webp',
     route: '/pages/services/facial',
     summary: 'Higiene, oxigenoterapia, radiofrecuencia y peelings para cuidar tu piel.',
   },

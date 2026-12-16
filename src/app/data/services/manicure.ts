@@ -3,7 +3,7 @@ import type { ContentSectionData } from '../content-section.model';
 export const MANICURE_SECTIONS: ContentSectionData[] = [
   {
     backgroundFlip: false,
-    imgSrc: '/img/20.webp',
+    imgSrc: '/img/manicure-detail.webp',
     button: true,
     imgSide: 'R',
     pageTitle: true,

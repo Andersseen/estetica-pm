@@ -141,9 +141,9 @@ export class Home {
   protected readonly rows = LANDING_ROWS;
   protected readonly treatments = TREATMENTS_SERVICES;
   protected readonly mosaic = [
-    { src: '/img/hero-facial.webp', alt: 'Masaje facial en el centro', cell: 'col-start-1 row-start-1 row-span-6' },
-    { src: '/img/44.webp', alt: 'Tratamiento facial', cell: 'col-start-2 row-start-1 row-span-4' },
-    { src: '/img/20.webp', alt: 'Manicura y pedicura', cell: 'col-start-1 row-start-7 row-span-4' },
+    { src: '/img/facial-massage-portrait.webp', alt: 'Masaje en las sienes', cell: 'col-start-1 row-start-1 row-span-6' },
+    { src: '/img/facial-care.webp', alt: 'Tratamiento facial', cell: 'col-start-2 row-start-1 row-span-4' },
+    { src: '/img/manicure-detail.webp', alt: 'Manicura con lima', cell: 'col-start-1 row-start-7 row-span-4' },
     { src: '/img/body-care-still-life.webp', alt: 'Útiles de maderoterapia', cell: 'col-start-2 row-start-5 row-span-6' },
   ];
   protected readonly stats = [
