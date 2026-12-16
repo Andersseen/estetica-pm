@@ -45,8 +45,8 @@ export const LANDING_ROWS: LandingRow[] = [
   },
   {
     title: 'Pedicura y manicura',
-    img: '/img/39.webp',
-    alt: 'Pedicura y manicura',
+    img: '/img/pedicure-detail.webp',
+    alt: 'Limado de uñas durante una pedicura',
     route: '/pages/services/manicura',
     paragraphs: [
       'Es importante dedicar tiempo a las manos para mantenerlas sanas, hidratadas y con las cutículas y las uñas en buen estado. Unas manos cuidadas y bonitas son la mejor carta de presentación...',

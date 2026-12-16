@@ -4,6 +4,12 @@ export const TANNING_SECTIONS: ContentSectionData[] = [
   {
     backgroundFlip: false,
     imgSrc: '/img/tanning-detail.webp',
+    imgAlt: 'Detalle de piel bronceada iluminada con luz cálida',
+    responsiveImage: {
+      width: 1000,
+      height: 750,
+      srcset: '/img/tanning-detail-480.webp 480w, /img/tanning-detail-768.webp 768w, /img/tanning-detail.webp 1000w',
+    },
     button: true,
     imgSide: 'R',
     pageTitle: true,
@@ -18,7 +24,8 @@ export const TANNING_SECTIONS: ContentSectionData[] = [
   },
   {
     backgroundFlip: false,
-    imgSrc: '/img/48.webp',
+    imgSrc: '/img/tanning-uva-booth.webp',
+    imgAlt: 'Cabina vertical de rayos UVA con la puerta abierta',
     button: false,
     imgSide: 'L',
     pageTitle: false,

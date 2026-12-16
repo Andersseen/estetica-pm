@@ -41,6 +41,28 @@ No provider credit is specified for these assets under those terms.
 | `/img/body-wood-therapy.webp` | VERIFIED | Text prompt depicting a wooden massage roller in use on the calf. |
 | `/img/body-treatment-card.webp` | VERIFIED | Text prompt depicting a skincare professional preparing the treatment bed for a body-care appointment. |
 
+## Manicure, pedicure and tanning photographs
+
+Created for this site with OpenAI image generation in ChatGPT on 16 December
+2026 from text prompts without reference photographs. The scenes depict
+fictional people and generic equipment for illustrative use. The manicure and
+tanning hero variants are resized from the generated photographs recorded above.
+
+The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/)
+assign OpenAI’s rights in outputs to the user to the extent permitted by law.
+No provider credit is specified for these assets under those terms.
+
+| Image | Status | Source and creation |
+| --- | --- | --- |
+| `/img/pedicure-detail.webp` and `/img/pedicure-gallery.webp` | VERIFIED | An illustrative pedicure with a nail file, cropped for the home service row and the gallery. |
+| `/img/manicure-gel-polish.webp` and `/img/manicure-treatment-card.webp` | VERIFIED | An illustrative gel manicure, cropped for the gallery and the treatment catalog. |
+| `/img/manicure-booking.webp` | VERIFIED | A still life of manicure tools on a warm neutral background. |
+| `/img/tanning-spray.webp` and `/img/tanning-treatment-card.webp` | VERIFIED | An illustrative sunless spray tan, cropped for the gallery and the treatment catalog. |
+| `/img/tanning-preparation.webp` | VERIFIED | A still life of body exfoliation supplies. |
+| `/img/tanning-uva-booth.webp` | VERIFIED | An illustrative, unbranded vertical tanning booth. |
+| `/img/tanning-booking.webp` | VERIFIED | A still life with an arm and folded linen in warm light. |
+| `/img/manicure-detail-{480,768}.webp` and `/img/tanning-detail-{480,768}.webp` | VERIFIED | Responsive WebP derivatives of the previously generated manicure and tanning hero photographs. |
+
 ## Recording additional assets
 
 Record the path, source URL or internal record, creator/provider, applicable
