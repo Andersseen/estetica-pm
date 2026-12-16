@@ -47,6 +47,16 @@ for (const path of PAGES) {
   });
 }
 
+test('the header renders the existing vector mark', async ({ page }) => {
+  await page.goto('/');
+  const mark = page.locator('header app-logo use');
+
+  await expect(mark).toHaveAttribute('href', '/brand/paloma-molero-mark.svg#paloma-mark');
+  await expect.poll(() =>
+    mark.evaluate((element) => (element as SVGUseElement).getBBox().width),
+  ).toBeGreaterThan(0);
+});
+
 test('an unknown address answers 404 with a way back', async ({ page }) => {
   const response = await page.goto('/esto-no-existe');
 

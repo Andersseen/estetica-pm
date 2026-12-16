@@ -13,7 +13,10 @@ documents in access-controlled storage.
 | `/img/diode-laser-detail.webp` | VERIFIED | OpenAI image generation in ChatGPT, 14 December 2026. Generated from a text prompt describing illustrative diode laser treatment with an unbranded handpiece, for the home laser introduction. | The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) assign OpenAI’s rights in outputs to the user to the extent permitted by law. No provider credit is specified for this asset under those terms. |
 | `/img/tanning-detail.webp` | VERIFIED | OpenAI image generation in ChatGPT, 14 December 2026. Generated from a text prompt describing an illustration of a warm skin tone, for the home tanning introduction and tanning service header. | The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) assign OpenAI’s rights in outputs to the user to the extent permitted by law. No provider credit is specified for this asset under those terms. |
 | `/img/brow-care.webp` | VERIFIED | OpenAI image generation in ChatGPT, 14 December 2026. Generated from a text prompt describing a technician brushing an eyebrow, for the home introduction to other treatments. | The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) assign OpenAI’s rights in outputs to the user to the extent permitted by law. No provider credit is specified for this asset under those terms. |
-| `/og-image.jpg` | UNVERIFIED | Share card composed for this site from the storefront photo `/img/47.webp` and the business monogram. | Depends on the storefront photo, carried over from the previous site. |
+| `/brand/paloma-molero-mark.svg` | EXISTING BRAND ASSET | The existing Paloma Molero monogram is reproduced from the path previously embedded in `src/app/ui/logo.ts`. Only the framing has been adjusted. | Used for the same business on its website and social share card. The original source file and creator are undocumented. |
+| `/img/salon-care-still-life.webp` | VERIFIED | OpenAI image generation in ChatGPT, 16 December 2026. A generic still life with a towel, bowl and unbranded skincare items. | Illustrative imagery. The OpenAI Europe Terms of Use apply as above. |
+| `/img/professional-cosmetics-still-life.webp` | VERIFIED | OpenAI image generation in ChatGPT, 16 December 2026. A generic still life with unbranded cosmetic items and a makeup brush. | Illustrative imagery. The OpenAI Europe Terms of Use apply as above. |
+| `/og-image.jpg` | COMPOSITE | Share card composed for this site from the existing business monogram and the generated salon care still life listed above. | Uses the same brand mark and generated imagery documented above. |
 
 The image illustrates the body-care sections on the home page and the corporal
 services page. It depicts a generated still life. The source raster was resized
@@ -55,7 +58,7 @@ No provider credit is specified for these assets under those terms.
 | Image | Status | Source and creation |
 | --- | --- | --- |
 | `/img/pedicure-detail.webp` and `/img/pedicure-gallery.webp` | VERIFIED | An illustrative pedicure with a nail file, cropped for the home service row and the gallery. |
-| `/img/manicure-gel-polish.webp` and `/img/manicure-treatment-card.webp` | VERIFIED | An illustrative gel manicure, cropped for the gallery and the treatment catalog. |
+| `/img/manicure-gel-polish.webp` and `/img/manicure-treatment-card.webp` | VERIFIED | An illustrative gel manicure, regenerated on 16 December 2026 using the earlier generated scene as a reference to correct hand proportions. Cropped for the gallery and the treatment catalog. |
 | `/img/manicure-booking.webp` | VERIFIED | A still life of manicure tools on a warm neutral background. |
 | `/img/tanning-spray.webp` and `/img/tanning-treatment-card.webp` | VERIFIED | An illustrative sunless spray tan, cropped for the gallery and the treatment catalog. |
 | `/img/tanning-preparation.webp` | VERIFIED | A still life of body exfoliation supplies. |

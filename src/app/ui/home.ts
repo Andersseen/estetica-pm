@@ -129,10 +129,17 @@ import { IconWhatsapp } from './icons';
             <p class="mt-3 font-semibold">Cruelty free and vegan</p>
             <p class="mt-1 text-soft">Pregunta en nuestro centro de estética.</p>
           </div>
-          <ul class="grid grid-cols-2 gap-4">
-            <li moveInView="fade-up"><img src="/gc.webp" alt="Germaine de Capuccini" loading="lazy" class="aspect-square w-full rounded-2xl object-cover" /></li>
-            <li moveInView="fade-up" [moveDelay]="120"><img src="/jdlg.webp" alt="Jorge de la Garza" loading="lazy" class="aspect-square w-full rounded-2xl object-cover" /></li>
-          </ul>
+          <div moveInView="fade-up" [moveDelay]="120">
+            <img
+              src="/img/professional-cosmetics-still-life.webp"
+              alt="Frasco de sérum, tarro de crema y brocha de maquillaje"
+              width="1000"
+              height="750"
+              loading="lazy"
+              decoding="async"
+              class="aspect-[3/2] w-full rounded-2xl object-cover"
+            />
+          </div>
         </div>
       </section>
   `,
