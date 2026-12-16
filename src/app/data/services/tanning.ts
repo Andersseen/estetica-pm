@@ -3,7 +3,7 @@ import type { ContentSectionData } from '../content-section.model';
 export const TANNING_SECTIONS: ContentSectionData[] = [
   {
     backgroundFlip: false,
-    imgSrc: '/img/26.webp',
+    imgSrc: '/img/tanning-detail.webp',
     button: true,
     imgSide: 'R',
     pageTitle: true,
