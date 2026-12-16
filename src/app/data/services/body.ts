@@ -26,7 +26,8 @@ export const BODY_SECTIONS: ContentSectionData[] = [
   },
   {
     backgroundFlip: true,
-    imgSrc: '/img/23.webp',
+    imgSrc: '/img/body-radiofrequency.webp',
+    imgAlt: 'Especialista aplicando radiofrecuencia en la pierna',
     button: false,
     imgSide: 'L',
     pageTitle: false,
@@ -38,7 +39,8 @@ export const BODY_SECTIONS: ContentSectionData[] = [
 
   {
     backgroundFlip: false,
-    imgSrc: '/img/31.webp',
+    imgSrc: '/img/body-electromagnetic-treatment.webp',
+    imgAlt: 'Aplicador sujeto al muslo con una banda de tratamiento',
     button: false,
     imgSide: 'R',
     pageTitle: false,
@@ -50,7 +52,8 @@ export const BODY_SECTIONS: ContentSectionData[] = [
   },
   {
     backgroundFlip: true,
-    imgSrc: '/img/32.webp',
+    imgSrc: '/img/body-pressotherapy.webp',
+    imgAlt: 'Botas de compresión conectadas a un equipo de presoterapia',
     button: false,
     imgSide: 'L',
     pageTitle: false,
@@ -63,7 +66,8 @@ export const BODY_SECTIONS: ContentSectionData[] = [
 
   {
     backgroundFlip: false,
-    imgSrc: '/img/33.webp',
+    imgSrc: '/img/body-lymphatic-massage.webp',
+    imgAlt: 'Masaje manual suave en la pantorrilla',
     button: false,
     imgSide: 'R',
     pageTitle: false,
@@ -75,7 +79,8 @@ export const BODY_SECTIONS: ContentSectionData[] = [
   },
   {
     backgroundFlip: true,
-    imgSrc: '/img/52.webp',
+    imgSrc: '/img/body-roller-massage.webp',
+    imgAlt: 'Especialista pasando un rodillo de masaje por la pierna',
     button: false,
     imgSide: 'L',
     pageTitle: false,
@@ -90,7 +95,8 @@ export const BODY_SECTIONS: ContentSectionData[] = [
 
   {
     backgroundFlip: false,
-    imgSrc: '/img/35.webp',
+    imgSrc: '/img/body-wood-therapy.webp',
+    imgAlt: 'Masaje en la pantorrilla con un rodillo de madera',
     button: false,
     imgSide: 'R',
     pageTitle: false,

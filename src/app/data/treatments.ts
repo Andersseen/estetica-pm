@@ -17,7 +17,7 @@ export const TREATMENTS_SERVICES: TreatmentService[] = [
   {
     id: 2,
     name: 'Tratamientos Corporales',
-    img: '/2.webp',
+    img: '/img/body-treatment-card.webp',
     route: '/pages/services/body',
     summary: 'Radiofrecuencia, presoterapia, maderoterapia y drenaje linfático.',
   },
