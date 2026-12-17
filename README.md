@@ -135,7 +135,7 @@ pnpm exec wrangler d1 export estetica-pm --remote --output backup.sql
 
 Titles, descriptions and the public address live in `src/app/data/seo.ts`. From there come the canonical and Open Graph tags, the schema.org data (`BeautySalon`, breadcrumbs, services) and `/sitemap.xml`. A new page needs an entry there; anything without one is marked `noindex`.
 
-The public address is `https://www.palomamolero.com` (also written in `public/robots.txt`). Until that domain points to this Worker, shared links to any other address show no preview image, and `workers.dev` addresses are not indexed.
+The public address is `https://www.palomamolero.com` (also written in `public/robots.txt`). Public pages on the production Worker can be crawled and keep that canonical domain. The preview Worker and its version URLs send `X-Robots-Tag: noindex`.
 
 ## Legal pages
 

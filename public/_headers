@@ -8,6 +8,9 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Only the custom domain should be indexed, not the workers.dev addresses.
-https://:worker.:subdomain.workers.dev/*
+# Block the preview Worker and both named and version-specific preview URLs.
+https://estetica-pm-pre.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
+
+https://:version-estetica-pm-pre.:subdomain.workers.dev/*
   X-Robots-Tag: noindex

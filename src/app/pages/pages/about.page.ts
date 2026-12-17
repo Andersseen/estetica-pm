@@ -27,18 +27,19 @@ export const routeMeta: RouteMeta = { title: PAGE_SEO['/pages/about'].title };
             <a voltButton size="lg" variant="outline" routerLink="/pages/contact">Cómo llegar</a>
           </div>
         </div>
-        <div moveInView="fade-up">
+        <figure moveInView="fade-up">
           <img
-            src="/img/salon-care-still-life.webp"
-            alt="Toalla, cuenco y productos de cuidado sobre una encimera de piedra"
+            src="/img/paloma-molero-facade.webp"
+            alt="Recreación de la fachada de Paloma Molero, con su rótulo negro, escaparate y entrada"
             width="1000"
             height="750"
-            srcset="/img/salon-care-still-life-480.webp 480w, /img/salon-care-still-life-768.webp 768w, /img/salon-care-still-life.webp 1000w"
+            srcset="/img/paloma-molero-facade-480.webp 480w, /img/paloma-molero-facade-768.webp 768w, /img/paloma-molero-facade.webp 1000w"
             sizes="(min-width: 72rem) 30.5rem, (min-width: 64rem) calc((100vw - 11rem) / 2), (min-width: 48rem) calc(100vw - 7rem), (min-width: 40rem) calc(100vw - 4rem), calc(100vw - 2.5rem)"
             fetchpriority="high"
             class="h-auto w-full rounded-2xl shadow-2xl"
           />
-        </div>
+          <figcaption class="mt-3 text-sm text-soft">Recreación de la fachada · Calle del Amor de Dios, 9</figcaption>
+        </figure>
       </div>
   `,
 })
