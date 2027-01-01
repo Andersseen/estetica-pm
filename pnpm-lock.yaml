@@ -45,8 +45,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource-variable/inter':
-        specifier: ^5.3.2
-        version: 5.3.2
+        specifier: ^6.0.1
+        version: 6.0.1
       '@forge-cms/admin':
         specifier: ^1.3.0
         version: 1.3.0(bb991e3aded086d1ff5e39efc1ec07cf)
@@ -915,8 +915,8 @@ packages:
   '@fontsource-variable/cormorant-garamond@5.3.1':
     resolution: {integrity: sha512-mcwrbdrss8zp9pRnunmOWJfzKG5ePN2HCkpe+TWYXT5vGx036wfUskaZn/DNQbqzU/9JLWC2J/3xNSsZNGUFeQ==}
 
-  '@fontsource-variable/inter@5.3.2':
-    resolution: {integrity: sha512-uCZvVMkXSHx/ZIfx4ahVFFH1iyI+Lm2utPI5X12NXXfoAjWBm50tC6N9clm5vBrAl0Fm0sa5Vrnr1qYGcEs67A==}
+  '@fontsource-variable/inter@6.0.1':
+    resolution: {integrity: sha512-VFakf7imBMTVCdtuReS2pq/Bg7oD+aN6iEl50LgA9Xtw8+IiI94JDRfTNhzbtSrOB5a30GddSB0xLOxqvaa8Hw==}
 
   '@forge-cms/admin@1.3.0':
     resolution: {integrity: sha512-813jZL/h//S5orYXRPaa1oATA2pqB48LrXWNrQ63tLfHrIhEaacunkVE4BZp2iIfT7Df/XVx7QPKZTJhQgyzyg==}
@@ -6695,7 +6695,7 @@ snapshots:
 
   '@fontsource-variable/cormorant-garamond@5.3.1': {}
 
-  '@fontsource-variable/inter@5.3.2': {}
+  '@fontsource-variable/inter@6.0.1': {}
 
   '@forge-cms/admin@1.3.0(bb991e3aded086d1ff5e39efc1ec07cf)':
     dependencies:
